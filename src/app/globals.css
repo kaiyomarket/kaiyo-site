@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Palette Kaiyo : le bleu de la mer, du plus profond au plus clair. */
+@theme {
+  --color-abyss: #061d33;
+  --color-deep: #0b3a63;
+  --color-sea: #12619c;
+  --color-lagoon: #2fa4c9;
+  --color-foam: #e9f6fb;
+  --color-sand: #f4e7c8;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-abyss);
+  color: var(--color-foam);
+}
+
+/* Vagues animées en bas de l'écran d'accueil. */
+@keyframes swell {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wave {
+  animation: swell 14s linear infinite;
+}
+
+.wave-slow {
+  animation: swell 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .wave-slow {
+    animation: none;
+  }
 }

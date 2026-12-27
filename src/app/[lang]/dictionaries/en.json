@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Kaiyo – The fishing marketplace",
+    "description": "Kaiyo, the online fishing harbour: tackle shops on their own pontoons and eging group buys at the Arrivals Quay. Coming soon."
+  },
+  "badge": "Coming soon",
+  "hero": {
+    "kicker": "The online fishing harbour",
+    "title": "Welcome to the port of Kaiyo",
+    "subtitle": "A marketplace built by an angler, for anglers. Tackle shops moor their own pontoon here, and the best lures come ashore through group buys."
+  },
+  "zonesTitle": "What awaits you at the port",
+  "zones": [
+    {
+      "icon": "anchor",
+      "title": "The Pontoons",
+      "text": "Every tackle shop has its own pontoon: its products, its prices, its terms. You buy directly from them."
+    },
+    {
+      "icon": "squid",
+      "title": "The Arrivals Quay",
+      "text": "Group buys of eging lures, straight from the makers. The more of us join, the lower the price."
+    },
+    {
+      "icon": "lighthouse",
+      "title": "The Lighthouse",
+      "text": "Tips, guides and techniques to choose the right gear and improve."
+    }
+  ],
+  "pro": {
+    "title": "Do you run a tackle shop or make fishing gear?",
+    "text": "Book your berth at the port before opening day and be among the first to moor your pontoon.",
+    "button": "Get in touch"
+  },
+  "follow": "Follow the port being built",
+  "footer": "© 2026 Kaiyo. All rights reserved.",
+  "language": "Language"
+}

@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Kaiyo – Il marketplace della pesca",
+    "description": "Kaiyo, il porto della pesca online: i negozi di pesca sui loro pontili e acquisti di gruppo eging alla Banchina degli Arrivi. Presto online."
+  },
+  "badge": "Presto online",
+  "hero": {
+    "kicker": "Il porto della pesca online",
+    "title": "Benvenuto al porto di Kaiyo",
+    "subtitle": "Un marketplace pensato da un pescatore, per i pescatori. I negozi di pesca ormeggiano qui il loro pontile, e le migliori esche arrivano in banchina con gli acquisti di gruppo."
+  },
+  "zonesTitle": "Cosa ti aspetta al porto",
+  "zones": [
+    {
+      "icon": "anchor",
+      "title": "I Pontili",
+      "text": "Ogni negozio di pesca ha il suo pontile: i suoi articoli, i suoi prezzi, le sue condizioni. Acquisti direttamente da loro."
+    },
+    {
+      "icon": "squid",
+      "title": "La Banchina degli Arrivi",
+      "text": "Acquisti di gruppo di esche per eging, direttamente dai produttori. Più siamo, più il prezzo scende."
+    },
+    {
+      "icon": "lighthouse",
+      "title": "Il Faro",
+      "text": "Consigli, guide e tecniche per scegliere bene l'attrezzatura e migliorare."
+    }
+  ],
+  "pro": {
+    "title": "Hai un negozio di pesca o sei un produttore?",
+    "text": "Prenota il tuo posto al porto prima dell'apertura e sii tra i primi a ormeggiare il tuo pontile.",
+    "button": "Contattaci"
+  },
+  "follow": "Segui la costruzione del porto",
+  "footer": "© 2026 Kaiyo. Tutti i diritti riservati.",
+  "language": "Lingua"
+}

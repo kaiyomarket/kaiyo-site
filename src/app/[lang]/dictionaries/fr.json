@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Kaiyo – La marketplace de la pêche",
+    "description": "Kaiyo, le port de la pêche en ligne : les magasins de pêche sur leurs pontons et des achats groupés eging au Quai des Arrivages. Bientôt en ligne."
+  },
+  "badge": "Bientôt en ligne",
+  "hero": {
+    "kicker": "Le port de la pêche en ligne",
+    "title": "Bienvenue au port de Kaiyo",
+    "subtitle": "Une marketplace pensée par un pêcheur, pour les pêcheurs. Les magasins de pêche y amarrent leur ponton, et les meilleurs leurres arrivent à quai en achats groupés."
+  },
+  "zonesTitle": "Ce qui vous attend au port",
+  "zones": [
+    {
+      "icon": "anchor",
+      "title": "Les Pontons",
+      "text": "Chaque magasin de pêche a son ponton : ses articles, ses prix, ses conditions. Vous achetez directement chez eux."
+    },
+    {
+      "icon": "squid",
+      "title": "Le Quai des Arrivages",
+      "text": "Des achats groupés de leurres eging, en direct des fabricants. Plus on est nombreux, plus le prix baisse."
+    },
+    {
+      "icon": "lighthouse",
+      "title": "Le Phare",
+      "text": "Conseils, guides et techniques pour bien choisir son matériel et progresser."
+    }
+  ],
+  "pro": {
+    "title": "Vous êtes un magasin de pêche ou un fabricant ?",
+    "text": "Réservez votre place au port avant l'ouverture et soyez parmi les premiers à amarrer votre ponton.",
+    "button": "Nous contacter"
+  },
+  "follow": "Suivez la construction du port",
+  "footer": "© 2026 Kaiyo. Tous droits réservés.",
+  "language": "Langue"
+}

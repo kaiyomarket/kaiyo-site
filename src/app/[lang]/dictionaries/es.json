@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Kaiyo – El marketplace de la pesca",
+    "description": "Kaiyo, el puerto de la pesca online: las tiendas de pesca en sus pantalanes y compras agrupadas de eging en el Muelle de Llegadas. Muy pronto."
+  },
+  "badge": "Muy pronto",
+  "hero": {
+    "kicker": "El puerto de la pesca online",
+    "title": "Bienvenido al puerto de Kaiyo",
+    "subtitle": "Un marketplace creado por un pescador, para pescadores. Las tiendas de pesca amarran aquí su pantalán, y los mejores señuelos llegan al muelle en compras agrupadas."
+  },
+  "zonesTitle": "Lo que te espera en el puerto",
+  "zones": [
+    {
+      "icon": "anchor",
+      "title": "Los Pantalanes",
+      "text": "Cada tienda de pesca tiene su pantalán: sus artículos, sus precios, sus condiciones. Compras directamente a ellos."
+    },
+    {
+      "icon": "squid",
+      "title": "El Muelle de Llegadas",
+      "text": "Compras agrupadas de señuelos de eging, directamente de los fabricantes. Cuantos más seamos, más baja el precio."
+    },
+    {
+      "icon": "lighthouse",
+      "title": "El Faro",
+      "text": "Consejos, guías y técnicas para elegir bien tu equipo y mejorar."
+    }
+  ],
+  "pro": {
+    "title": "¿Tienes una tienda de pesca o eres fabricante?",
+    "text": "Reserva tu sitio en el puerto antes de la apertura y sé de los primeros en amarrar tu pantalán.",
+    "button": "Contactar"
+  },
+  "follow": "Sigue la construcción del puerto",
+  "footer": "© 2026 Kaiyo. Todos los derechos reservados.",
+  "language": "Idioma"
+}

@@ -17,7 +17,7 @@ export async function generateMetadata({
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    metadataBase: new URL("https://kaiyomarket.com"),
+    metadataBase: new URL("https://www.kaiyomarket.com"),
     alternates: {
       canonical: `/${lang}`,
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),

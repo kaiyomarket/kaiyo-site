@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kaiyo – kaiyomarket.com
 
-## Getting Started
+La marketplace de la pêche, organisée comme un port :
+- **les Pontons** : chaque magasin de pêche gère son propre stand ;
+- **le Quai des Arrivages** : achats groupés de leurres eging, en direct des fabricants ;
+- **le Phare** : conseils et guides.
 
-First, run the development server:
+Site en 4 langues : français (`/fr`), espagnol (`/es`), italien (`/it`) et anglais (`/en`).
+La langue du visiteur est détectée automatiquement.
+
+## Technique
+
+- Next.js (dossier `src/app/[lang]`), Tailwind CSS
+- Textes traduits : `src/app/[lang]/dictionaries/*.json`
+- Hébergement prévu : Vercel
+
+## Lancer le site en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Puis ouvrir http://localhost:3000

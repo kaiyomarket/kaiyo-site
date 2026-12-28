@@ -46,7 +46,7 @@
     "signupSubtitle": "Crea tu cuenta Kaiyo, es gratis.",
     "email": "Correo electrónico",
     "password": "Contraseña",
-    "passwordHint": "Mínimo 8 caracteres",
+    "passwordHint": "Mínimo 10 caracteres, con una mayúscula, una minúscula y un número",
     "name": "Nombre o apodo",
     "loginButton": "Iniciar sesión",
     "signupButton": "Crear mi cuenta",
@@ -56,7 +56,7 @@
     "errors": {
       "invalid": "Correo o contraseña incorrectos.",
       "notConfirmed": "Primero confirma tu correo (revisa también el spam).",
-      "weakPassword": "La contraseña debe tener al menos 8 caracteres.",
+      "weakPassword": "La contraseña debe tener al menos 10 caracteres, con una mayúscula, una minúscula y un número.",
       "exists": "Ya existe una cuenta con este correo. Inicia sesión.",
       "tooMany": "Demasiados intentos. Vuelve a intentarlo en unos minutos.",
       "link": "Este enlace de confirmación ya no es válido. Vuelve a iniciar sesión.",

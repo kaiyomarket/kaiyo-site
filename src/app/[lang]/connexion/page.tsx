@@ -65,7 +65,9 @@ export default async function ConnexionPage({ params, searchParams }: PageProps<
                   name="password"
                   type="password"
                   required
-                  minLength={isSignup ? 8 : undefined}
+                  minLength={isSignup ? 10 : undefined}
+                  pattern={isSignup ? "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{10,}" : undefined}
+                  title={isSignup ? dict.auth.passwordHint : undefined}
                   autoComplete={isSignup ? "new-password" : "current-password"}
                   className={inputClass}
                 />

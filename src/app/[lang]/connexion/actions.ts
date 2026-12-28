@@ -25,6 +25,17 @@ function errorKey(code: string | undefined): string {
   }
 }
 
+// Règle des mots de passe (la même est imposée par Supabase) : 10 caractères, majuscule, minuscule, chiffre.
+const PASSWORD_MIN_LENGTH = 10;
+function isStrongPassword(password: string) {
+  return (
+    password.length >= PASSWORD_MIN_LENGTH &&
+    /[a-z]/.test(password) &&
+    /[A-Z]/.test(password) &&
+    /[0-9]/.test(password)
+  );
+}
+
 function readLang(formData: FormData) {
   const lang = String(formData.get("lang") ?? "fr");
   return hasLocale(lang) ? lang : "fr";
@@ -48,7 +59,7 @@ export async function signUp(formData: FormData) {
   const password = String(formData.get("password") ?? "");
   const displayName = String(formData.get("display_name") ?? "").trim().slice(0, 60);
 
-  if (password.length < 8) redirect(`/${lang}/connexion?mode=inscription&erreur=weakPassword`);
+  if (!isStrongPassword(password)) redirect(`/${lang}/connexion?mode=inscription&erreur=weakPassword`);
 
   // Adresse du site, pour le lien de confirmation envoyé par e-mail.
   const h = await headers();

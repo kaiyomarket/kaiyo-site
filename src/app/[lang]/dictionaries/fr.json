@@ -34,5 +34,47 @@
   },
   "follow": "Suivez la construction du port",
   "footer": "© 2026 Kaiyo. Tous droits réservés.",
-  "language": "Langue"
+  "language": "Langue",
+  "nav": {
+    "account": "Mon Bateau",
+    "login": "Monter à bord"
+  },
+  "auth": {
+    "loginTitle": "Monter à bord",
+    "loginSubtitle": "Connectez-vous à votre bateau.",
+    "signupTitle": "Immatriculer mon bateau",
+    "signupSubtitle": "Créez votre compte Kaiyo, c'est gratuit.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordHint": "8 caractères minimum",
+    "name": "Prénom ou pseudo",
+    "loginButton": "Se connecter",
+    "signupButton": "Créer mon compte",
+    "toSignup": "Pas encore de bateau ? Immatriculez-le",
+    "toLogin": "Déjà un bateau ? Connectez-vous",
+    "checkEmail": "Presque fini ! Un e-mail de confirmation vient de partir. Cliquez sur le lien pour activer votre bateau (pensez aux spams).",
+    "errors": {
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "notConfirmed": "Confirmez d'abord votre e-mail (regardez aussi dans les spams).",
+      "weakPassword": "Le mot de passe doit faire au moins 8 caractères.",
+      "exists": "Un compte existe déjà avec cet e-mail. Connectez-vous.",
+      "tooMany": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "link": "Ce lien de confirmation n'est plus valide. Reconnectez-vous.",
+      "generic": "Une erreur est survenue. Réessayez."
+    }
+  },
+  "account": {
+    "title": "Mon Bateau",
+    "welcome": "Bienvenue à bord",
+    "email": "E-mail",
+    "role": "Rôle",
+    "since": "À bord depuis le",
+    "roles": {
+      "bateau": "Bateau (client)",
+      "magasin": "Magasin",
+      "capitaine": "Capitaine"
+    },
+    "soon": "Bientôt ici : vos commandes, vos messages VHF et vos escales.",
+    "logout": "Quitter le port (se déconnecter)"
+  }
 }

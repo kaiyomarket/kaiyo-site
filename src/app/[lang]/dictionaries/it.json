@@ -34,5 +34,47 @@
   },
   "follow": "Segui la costruzione del porto",
   "footer": "© 2026 Kaiyo. Tutti i diritti riservati.",
-  "language": "Lingua"
+  "language": "Lingua",
+  "nav": {
+    "account": "La mia Barca",
+    "login": "Sali a bordo"
+  },
+  "auth": {
+    "loginTitle": "Sali a bordo",
+    "loginSubtitle": "Accedi alla tua barca.",
+    "signupTitle": "Immatricola la mia barca",
+    "signupSubtitle": "Crea il tuo account Kaiyo, è gratis.",
+    "email": "E-mail",
+    "password": "Password",
+    "passwordHint": "Minimo 8 caratteri",
+    "name": "Nome o nickname",
+    "loginButton": "Accedi",
+    "signupButton": "Crea il mio account",
+    "toSignup": "Non hai ancora una barca? Immatricolala",
+    "toLogin": "Hai già una barca? Accedi",
+    "checkEmail": "Quasi fatto! Ti abbiamo inviato un'e-mail di conferma. Clicca sul link per attivare la tua barca (controlla anche lo spam).",
+    "errors": {
+      "invalid": "E-mail o password errati.",
+      "notConfirmed": "Conferma prima la tua e-mail (controlla anche lo spam).",
+      "weakPassword": "La password deve contenere almeno 8 caratteri.",
+      "exists": "Esiste già un account con questa e-mail. Accedi.",
+      "tooMany": "Troppi tentativi. Riprova tra qualche minuto.",
+      "link": "Questo link di conferma non è più valido. Accedi di nuovo.",
+      "generic": "Si è verificato un errore. Riprova."
+    }
+  },
+  "account": {
+    "title": "La mia Barca",
+    "welcome": "Benvenuto a bordo",
+    "email": "E-mail",
+    "role": "Ruolo",
+    "since": "A bordo dal",
+    "roles": {
+      "bateau": "Barca (cliente)",
+      "magasin": "Negozio",
+      "capitaine": "Capitano"
+    },
+    "soon": "Presto qui: i tuoi ordini, i tuoi messaggi VHF e i tuoi scali.",
+    "logout": "Lascia il porto (esci)"
+  }
 }

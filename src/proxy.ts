@@ -1,3 +1,4 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, locales, type Locale } from "./i18n";
 
@@ -18,16 +19,50 @@ function getLocale(request: NextRequest): Locale {
   return defaultLocale;
 }
 
-export function proxy(request: NextRequest) {
+// Rafraîchit la session Supabase (cookies) à chaque visite, pour rester connecté.
+async function refreshSession(request: NextRequest) {
+  let response = NextResponse.next({ request });
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet, headers) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options),
+          );
+          Object.entries(headers).forEach(([key, value]) => response.headers.set(key, value));
+        },
+      },
+    },
+  );
+
+  await supabase.auth.getClaims();
+  return response;
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Les routes techniques de connexion (/auth/...) n'ont pas de langue.
+  const isAuthRoute = pathname.startsWith("/auth/");
   const pathnameHasLocale = locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
   );
-  if (pathnameHasLocale) return;
 
-  // Pas de langue dans l'adresse : on redirige vers /fr, /es, /it ou /en.
-  request.nextUrl.pathname = `/${getLocale(request)}${pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  if (!isAuthRoute && !pathnameHasLocale) {
+    // Pas de langue dans l'adresse : on redirige vers /fr, /es, /it ou /en.
+    request.nextUrl.pathname = `/${getLocale(request)}${pathname}`;
+    return NextResponse.redirect(request.nextUrl);
+  }
+
+  return refreshSession(request);
 }
 
 export const config = {

@@ -1,8 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { hasLocale, localeNames, locales } from "@/i18n";
+import { hasLocale } from "@/i18n";
 import PortIcon from "@/components/PortIcon";
+import SiteHeader from "@/components/SiteHeader";
 import { getDictionary } from "./dictionaries";
 
 const CONTACT_EMAIL = "kaiyomarket66@gmail.com";
@@ -34,28 +33,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       {/* Entrée du port */}
       <header className="relative overflow-hidden bg-gradient-to-b from-deep via-sea to-lagoon pb-32">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
-          <Link href={`/${lang}`} className="flex items-center gap-3">
-            <Image src="/kaiyo-logo.png" alt="Kaiyo" width={44} height={44} className="rounded-full ring-2 ring-white/30" priority />
-            <span className="text-xl font-extrabold tracking-[0.2em]">KAIYO</span>
-          </Link>
-          <ul className="flex gap-1 text-sm" aria-label={dict.language}>
-            {locales.map((l) => (
-              <li key={l}>
-                <Link
-                  href={`/${l}`}
-                  hrefLang={l}
-                  title={localeNames[l]}
-                  className={`rounded-full px-2.5 py-1 font-semibold uppercase transition ${
-                    l === lang ? "bg-white text-deep" : "text-white/80 hover:bg-white/15"
-                  }`}
-                >
-                  {l}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <SiteHeader lang={lang} labels={{ ...dict.nav, language: dict.language }} />
 
         <div className="mx-auto max-w-3xl px-5 pt-12 text-center sm:pt-20">
           <span className="inline-block rounded-full bg-sand px-4 py-1 text-sm font-bold text-deep">

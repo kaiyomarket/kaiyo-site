@@ -91,8 +91,17 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
 
         <p className="mt-6 rounded-2xl bg-lagoon/10 px-5 py-4 text-foam/85">🧭 {dict.account.soon}</p>
 
-        <section id="mot-de-passe" className="mt-8 scroll-mt-6 rounded-2xl border border-white/10 bg-deep/70 p-6">
-          <h2 className="text-xl font-bold">🔐 {dict.auth.change.title}</h2>
+        {/* Repliée par défaut ; ouverte d'office après une erreur ou si le mot de passe est jugé faible. */}
+        <details
+          id="mot-de-passe"
+          open={Boolean(errorCode) || query.faible === "1"}
+          className="group mt-8 scroll-mt-6 rounded-2xl border border-white/10 bg-deep/70"
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
+            <h2 className="text-lg font-bold">🔐 {dict.auth.change.title}</h2>
+            <span aria-hidden className="text-foam/70 transition group-open:rotate-90">▸</span>
+          </summary>
+          <div className="px-6 pb-6">
           {errorCode && <Notice tone="error">{pwErrors[errorCode] ?? pwErrors.generic}</Notice>}
           <form action={changePassword} className="mt-4 space-y-4">
             <input type="hidden" name="lang" value={lang} />
@@ -110,7 +119,8 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
               {dict.auth.change.button}
             </button>
           </form>
-        </section>
+          </div>
+        </details>
 
         <form action={signOut} className="mt-8">
           <input type="hidden" name="lang" value={lang} />

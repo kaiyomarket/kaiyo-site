@@ -1,11 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { VARIANT_MAX } from "@/lib/listings";
 
 export type GridVariant = { id: string; option1: string; option2: string | null; price: string; stock: string; weight: string };
 type Cell = { id: string; enabled: boolean; price: string; stock: string; weight: string };
+// Tailles proposées d'office selon la catégorie choisie dans le formulaire.
+const PRESETS: Record<string, string[]> = {
+  turluttes: ["1.8", "2.0", "2.2", "2.5", "3.0", "3.5", "4.0", "4.5"],
+};
+
 type Ui = {
+  suggested: string;
   options: string;
   optionsHint: string;
   menuName: string;
@@ -95,6 +101,19 @@ export default function VariantGrid({
   );
   const [bulk, setBulk] = useState({ price: "", stock: "", weight: "" });
 
+  // Suit la catégorie choisie dans le même formulaire, pour proposer les bonnes tailles.
+  const box = useRef<HTMLDivElement>(null);
+  const [category, setCategory] = useState("");
+  useEffect(() => {
+    const select = box.current?.closest("form")?.querySelector<HTMLSelectElement>('select[name="category"]');
+    if (!select) return;
+    const sync = () => setCategory(select.value);
+    sync();
+    select.addEventListener("change", sync);
+    return () => select.removeEventListener("change", sync);
+  }, []);
+  const presets = PRESETS[category] ?? [];
+
   const combos = useMemo<[string, string | null][]>(
     () => values1.flatMap((a): [string, string | null][] => (hasMenu2 && values2.length ? values2.map((b): [string, string | null] => [a, b]) : [[a, null]])),
     [values1, values2, hasMenu2],
@@ -120,7 +139,7 @@ export default function VariantGrid({
     });
 
   return (
-    <div className="space-y-4">
+    <div ref={box} className="space-y-4">
       <p className="text-xs text-foam/70">{ui.optionsHint}</p>
 
       {/* Menu 1 */}
@@ -133,6 +152,27 @@ export default function VariantGrid({
         <div className="mt-1">
           <ValuesInput values={values1} onChange={setValues1} ui={ui} />
         </div>
+        {presets.length > 0 && (
+          <div className="mt-3">
+            <p className="text-xs text-foam/70">{ui.suggested}</p>
+            <div className="mt-1 flex flex-wrap gap-1.5">
+              {presets.map((v) => {
+                const on = values1.includes(v);
+                return (
+                  <button
+                    key={v}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setValues1(on ? values1.filter((x) => x !== v) : [...values1, v].sort((a, b) => Number(a) - Number(b)))}
+                    className={`rounded-full border px-3 py-1 text-sm font-semibold ${on ? "border-sand bg-sand text-deep" : "border-white/20 hover:bg-white/10"}`}
+                  >
+                    {v}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Menu 2 (facultatif) */}

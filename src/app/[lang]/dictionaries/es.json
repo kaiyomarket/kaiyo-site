@@ -269,7 +269,8 @@
       "apply": "Aplicar",
       "tooMany": "150 modelos como máximo: quita valores.",
       "noCombos": "Añade al menos un valor en el 1.er menú.",
-      "available": "Disp."
+      "available": "Disp.",
+      "suggested": "Tallas habituales (haz clic para añadir o quitar):"
     },
     "photos": {
       "title": "Fotos",

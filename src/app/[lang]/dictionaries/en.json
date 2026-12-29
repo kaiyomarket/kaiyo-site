@@ -269,7 +269,8 @@
       "apply": "Apply",
       "tooMany": "150 models maximum: remove some values.",
       "noCombos": "Add at least one value in the 1st menu.",
-      "available": "Avail."
+      "available": "Avail.",
+      "suggested": "Common sizes (click to add or remove):"
     },
     "photos": {
       "title": "Photos",

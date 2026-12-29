@@ -269,7 +269,8 @@
       "apply": "Appliquer",
       "tooMany": "150 modèles maximum : retirez des valeurs.",
       "noCombos": "Ajoutez au moins une valeur dans le 1er menu.",
-      "available": "Dispo"
+      "available": "Dispo",
+      "suggested": "Tailles courantes (cliquez pour ajouter ou retirer) :"
     },
     "photos": {
       "title": "Photos",

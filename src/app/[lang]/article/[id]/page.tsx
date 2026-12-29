@@ -8,8 +8,7 @@ import { publicStorageUrl } from "@/lib/storage";
 import { createClient } from "@/lib/supabase/server";
 import { getDictionary } from "../../dictionaries";
 import { toggleAlert } from "./actions";
-import Gallery from "./Gallery";
-import VariantPicker from "./VariantPicker";
+import ProductView from "./ProductView";
 
 export const instant = false;
 
@@ -24,7 +23,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
   const supabase = await createClient();
   const { data: listing } = await supabase
     .from("listings")
-    .select("id, shop_id, category, title, brand, description, sale_terms, status, listing_variants(id, label, price_cents, stock, position), listing_photos(path, position)")
+    .select("id, shop_id, category, title, brand, description, sale_terms, status, listing_variants(id, label, price_cents, stock, position), listing_photos(path, position, variant_id)")
     .eq("id", id)
     .eq("status", "en_ligne")
     .maybeSingle();
@@ -39,7 +38,9 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
   const userId = claims?.claims?.sub as string | undefined;
 
   const variants = [...listing.listing_variants].sort((a, b) => a.position - b.position);
-  const photos = [...listing.listing_photos].sort((a, b) => a.position - b.position).map((p) => publicStorageUrl("photos", p.path));
+  const photos = [...listing.listing_photos]
+    .sort((a, b) => a.position - b.position)
+    .map((p) => ({ url: publicStorageUrl("photos", p.path), variantId: p.variant_id as string | null }));
 
   // Alertes déjà posées par ce client (et pas encore « de retour »).
   let alerted: string[] = [];
@@ -76,52 +77,45 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
 
         {alertMsg && <Notice tone={query.alerte === "erreur" ? "error" : "info"}>{alertMsg}</Notice>}
 
-        <div className="mt-5 grid gap-8 md:grid-cols-2">
-          <Gallery urls={photos} alt={listing.title} />
-
-          <div>
-            {listing.brand && <p className="text-sm font-semibold uppercase tracking-widest text-foam/70">{listing.brand}</p>}
-            <h1 className="mt-1 text-3xl font-extrabold leading-tight">{listing.title}</h1>
-
-            <Link href={`/${lang}/pontons/${shop.id}`} className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 py-1 pl-1 pr-4 text-sm hover:bg-white/10">
-              {shop.logo_path ? (
-                <Image src={publicStorageUrl("logos", shop.logo_path)} alt="" width={28} height={28} className="h-7 w-7 rounded-full bg-white object-contain" />
-              ) : (
-                <span>⚓</span>
+        <ProductView
+          photos={photos}
+          alt={listing.title}
+          initialId={typeof query.v === "string" ? query.v : undefined}
+          picker={{ lang, listingId: listing.id, variants, alerted, loggedIn: Boolean(userId), ui: t, toggleAlert }}
+          top={
+            <>
+              {listing.brand && <p className="text-sm font-semibold uppercase tracking-widest text-foam/70">{listing.brand}</p>}
+              <h1 className="mt-1 text-3xl font-extrabold leading-tight">{listing.title}</h1>
+              <Link href={`/${lang}/pontons/${shop.id}`} className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 py-1 pl-1 pr-4 text-sm hover:bg-white/10">
+                {shop.logo_path ? (
+                  <Image src={publicStorageUrl("logos", shop.logo_path)} alt="" width={28} height={28} className="h-7 w-7 rounded-full bg-white object-contain" />
+                ) : (
+                  <span>⚓</span>
+                )}
+                {t.soldBy} <strong>{shop.name}</strong> · {shop.city}
+              </Link>
+            </>
+          }
+          bottom={
+            <>
+              {listing.description && (
+                <section className="mt-8">
+                  <h2 className="font-bold">{t.description}</h2>
+                  <p className="mt-2 whitespace-pre-line text-foam/85">{listing.description}</p>
+                </section>
               )}
-              {t.soldBy} <strong>{shop.name}</strong> · {shop.city}
-            </Link>
-
-            <div className="mt-6">
-              <VariantPicker
-                lang={lang}
-                listingId={listing.id}
-                variants={variants}
-                initialId={typeof query.v === "string" ? query.v : undefined}
-                alerted={alerted}
-                loggedIn={Boolean(userId)}
-                ui={t}
-                toggleAlert={toggleAlert}
-              />
-            </div>
-
-            {listing.description && (
-              <section className="mt-8">
-                <h2 className="font-bold">{t.description}</h2>
-                <p className="mt-2 whitespace-pre-line text-foam/85">{listing.description}</p>
-              </section>
-            )}
-            {listing.sale_terms && (
-              <section className="mt-6">
-                <h2 className="font-bold">{t.saleTerms}</h2>
-                <p className="mt-2 whitespace-pre-line text-sm text-foam/80">{listing.sale_terms}</p>
-              </section>
-            )}
-            <p className="mt-6 text-sm text-foam/70">
-              📦 {t.shippedBy} {shop.name} ({shop.city})
-            </p>
-          </div>
-        </div>
+              {listing.sale_terms && (
+                <section className="mt-6">
+                  <h2 className="font-bold">{t.saleTerms}</h2>
+                  <p className="mt-2 whitespace-pre-line text-sm text-foam/80">{listing.sale_terms}</p>
+                </section>
+              )}
+              <p className="mt-6 text-sm text-foam/70">
+                📦 {t.shippedBy} {shop.name} ({shop.city})
+              </p>
+            </>
+          }
+        />
       </main>
     </div>
   );

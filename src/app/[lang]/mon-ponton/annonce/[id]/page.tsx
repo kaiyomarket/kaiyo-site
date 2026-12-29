@@ -29,7 +29,7 @@ export default async function AnnoncePage({ params, searchParams }: PageProps<"/
 
   const { data: listing } = await supabase
     .from("listings")
-    .select("id, category, title, brand, description, sale_terms, status, listing_variants(id, label, price_cents, stock, weight_g, position), listing_photos(id, path, position)")
+    .select("id, category, title, brand, description, sale_terms, status, listing_variants(id, label, price_cents, stock, weight_g, position), listing_photos(id, path, position, variant_id)")
     .eq("id", id)
     .eq("shop_id", shop.id)
     .maybeSingle();
@@ -80,7 +80,13 @@ export default async function AnnoncePage({ params, searchParams }: PageProps<"/
         <section id="photos" className="mt-6 scroll-mt-6 rounded-2xl border border-white/10 bg-deep/70 p-5 sm:p-6">
           <h2 className="text-lg font-bold">📷 {t.photos.title}</h2>
           <p className="mb-4 mt-1 text-sm text-foam/80">{t.photos.hint}</p>
-          <PhotoManager listingId={listing.id} userId={auth.user.id} photos={listing.listing_photos} ui={t.photos} />
+          <PhotoManager
+            listingId={listing.id}
+            userId={auth.user.id}
+            photos={listing.listing_photos}
+            variants={[...listing.listing_variants].sort((a, b) => a.position - b.position).map((v) => ({ id: v.id, label: v.label }))}
+            ui={t.photos}
+          />
         </section>
 
         <ListingForm lang={lang} dict={dict} listing={listing as ListingData} />

@@ -256,14 +256,16 @@
     },
     "photos": {
       "title": "Photos",
-      "hint": "6 photos maximum. The first one is the main photo. They are made lighter automatically before upload.",
+      "hint": "6 photos maximum. The first one is the main photo. They are made lighter automatically before upload. Link each photo to its model (e.g. the colour): customers will see the right photo when they pick the model.",
       "add": "+ Add photos",
       "uploading": "Uploading…",
       "remove": "Remove",
       "main": "Main",
       "makeMain": "Move to first",
       "full": "You have reached 6 photos.",
-      "error": "A photo upload failed. Try again with a JPG or PNG image."
+      "error": "A photo upload failed. Try again with a JPG or PNG image.",
+      "model": "Model shown",
+      "anyModel": "— All / general"
     },
     "publish": {
       "title": "Visibility",

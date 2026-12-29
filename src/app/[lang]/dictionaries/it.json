@@ -256,14 +256,16 @@
     },
     "photos": {
       "title": "Foto",
-      "hint": "6 foto al massimo. La prima è la foto principale. Vengono alleggerite automaticamente prima dell'invio.",
+      "hint": "6 foto al massimo. La prima è la foto principale. Vengono alleggerite automaticamente prima dell'invio. Collega ogni foto al suo modello (es. il colore): il cliente vedrà la foto giusta scegliendo il modello.",
       "add": "+ Aggiungi foto",
       "uploading": "Invio in corso…",
       "remove": "Rimuovi",
       "main": "Principale",
       "makeMain": "Metti per prima",
       "full": "Hai raggiunto 6 foto.",
-      "error": "L'invio di una foto non è riuscito. Riprova con un'immagine JPG o PNG."
+      "error": "L'invio di una foto non è riuscito. Riprova con un'immagine JPG o PNG.",
+      "model": "Modello mostrato",
+      "anyModel": "— Tutti / generale"
     },
     "publish": {
       "title": "Visibilità",

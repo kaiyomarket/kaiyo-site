@@ -1,18 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { formatPrice } from "@/lib/listings";
 
 type Variant = { id: string; label: string; price_cents: number; stock: number };
 type Ui = { choose: string; inStock: string; onlyLeft: string; soldOut: string; notify: string; notifyLogin: string; notified: string; cancelNotify: string; cartSoon: string };
 
-// Choix du modèle : prix et stock du modèle choisi ; « Me prévenir » s'il est épuisé.
+// Choix du modèle (contrôlé par la fiche produit) : prix et stock du modèle choisi ; « Me prévenir » s'il est épuisé.
 export default function VariantPicker({
   lang,
   listingId,
   variants,
-  initialId,
+  selected,
+  onSelect,
   alerted,
   loggedIn,
   ui,
@@ -21,15 +21,14 @@ export default function VariantPicker({
   lang: string;
   listingId: string;
   variants: Variant[];
-  initialId?: string;
+  selected: string;
+  onSelect: (id: string) => void;
   alerted: string[];
   loggedIn: boolean;
   ui: Ui;
   toggleAlert: (formData: FormData) => Promise<void>;
 }) {
-  const start = variants.find((v) => v.id === initialId) ?? variants.find((v) => v.stock > 0) ?? variants[0];
-  const [selected, setSelected] = useState(start.id);
-  const v = variants.find((x) => x.id === selected) ?? start;
+  const v = variants.find((x) => x.id === selected) ?? variants[0];
   const hasAlert = alerted.includes(v.id);
 
   return (
@@ -44,7 +43,7 @@ export default function VariantPicker({
               <button
                 key={x.id}
                 type="button"
-                onClick={() => setSelected(x.id)}
+                onClick={() => onSelect(x.id)}
                 aria-pressed={x.id === selected}
                 className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                   x.id === selected ? "border-sand bg-sand/15" : "border-white/15 hover:bg-white/10"

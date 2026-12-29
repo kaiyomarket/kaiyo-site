@@ -7,8 +7,9 @@ import { PHOTO_MAX } from "@/lib/listings";
 import { publicStorageUrl } from "@/lib/storage";
 import { createClient } from "@/lib/supabase/client";
 
-type Photo = { id: string; path: string; position: number };
-type Ui = { add: string; uploading: string; remove: string; main: string; makeMain: string; full: string; error: string };
+type Photo = { id: string; path: string; position: number; variant_id: string | null };
+type VariantOption = { id: string; label: string };
+type Ui = { add: string; uploading: string; remove: string; main: string; makeMain: string; full: string; error: string; model: string; anyModel: string };
 
 // Allège une image dans le navigateur : 1600 px maximum, format WebP (ou JPEG si le navigateur ne sait pas faire le WebP).
 async function compress(file: File): Promise<Blob> {
@@ -27,7 +28,19 @@ async function compress(file: File): Promise<Blob> {
 }
 
 // Photos d'une annonce : envoyées directement au stockage (dossier de l'utilisateur), 6 maximum.
-export default function PhotoManager({ listingId, userId, photos, ui }: { listingId: string; userId: string; photos: Photo[]; ui: Ui }) {
+export default function PhotoManager({
+  listingId,
+  userId,
+  photos,
+  variants,
+  ui,
+}: {
+  listingId: string;
+  userId: string;
+  photos: Photo[];
+  variants: VariantOption[];
+  ui: Ui;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   // Après un changement de photos : on recharge la page sans les anciens messages (ex. « Ajoutez au moins une photo »).
@@ -83,6 +96,16 @@ export default function PhotoManager({ listingId, userId, photos, ui }: { listin
     refresh();
   }
 
+  // Relie une photo à un modèle (ou à aucun : photo générale).
+  async function link(photo: Photo, variantId: string) {
+    setBusy(true);
+    const supabase = createClient();
+    const { error: e } = await supabase.from("listing_photos").update({ variant_id: variantId || null }).eq("id", photo.id);
+    if (e) setError(true);
+    setBusy(false);
+    refresh();
+  }
+
   return (
     <div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -92,6 +115,24 @@ export default function PhotoManager({ listingId, userId, photos, ui }: { listin
               <Image src={publicStorageUrl("photos", p.path)} alt="" fill sizes="(min-width: 640px) 200px, 45vw" className="object-cover" />
               {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-sand px-2 py-0.5 text-xs font-bold text-deep">{ui.main}</span>}
             </div>
+            {variants.length > 1 && (
+              <label className="block px-2 pt-2 text-xs text-foam/70">
+                {ui.model}
+                <select
+                  value={p.variant_id ?? ""}
+                  disabled={busy}
+                  onChange={(e) => link(p, e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-white/15 bg-abyss/60 px-2 py-1 text-xs text-foam"
+                >
+                  <option value="">{ui.anyModel}</option>
+                  {variants.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <div className="flex justify-between gap-2 p-2 text-xs">
               {i > 0 ? (
                 <button type="button" disabled={busy} onClick={() => makeMain(p)} className="text-lagoon hover:underline disabled:opacity-40">

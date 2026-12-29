@@ -256,14 +256,16 @@
     },
     "photos": {
       "title": "Fotos",
-      "hint": "6 fotos como máximo. La primera es la foto principal. Se aligeran automáticamente antes del envío.",
+      "hint": "6 fotos como máximo. La primera es la foto principal. Se aligeran automáticamente antes del envío. Vincula cada foto a su modelo (p. ej. el color): el cliente verá la foto correcta al elegir el modelo.",
       "add": "+ Añadir fotos",
       "uploading": "Enviando…",
       "remove": "Quitar",
       "main": "Principal",
       "makeMain": "Poner primero",
       "full": "Has llegado a 6 fotos.",
-      "error": "El envío de una foto ha fallado. Inténtalo con una imagen JPG o PNG."
+      "error": "El envío de una foto ha fallado. Inténtalo con una imagen JPG o PNG.",
+      "model": "Modelo mostrado",
+      "anyModel": "— Todos / general"
     },
     "publish": {
       "title": "Visibilidad",

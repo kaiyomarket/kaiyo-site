@@ -52,7 +52,7 @@ export default async function LaCalePage({ params, searchParams }: PageProps<"/[
         <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{t.title}</h1>
         <p className="mt-3 text-foam/85">{t.intro}</p>
 
-        {query.ok === "envoye" && <Notice tone="info">✅ {t.sent}</Notice>}
+        {query.ok === "envoye" && shop?.status === "en_attente" && <Notice tone="info">✅ {t.sent}</Notice>}
         {errorCode && <Notice tone="error">{errors[errorCode] ?? errors.generic}</Notice>}
 
         {shop && statusText && (

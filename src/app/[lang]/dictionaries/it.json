@@ -61,6 +61,35 @@
       "tooMany": "Troppi tentativi. Riprova tra qualche minuto.",
       "link": "Questo link di conferma non è più valido. Accedi di nuovo.",
       "generic": "Si è verificato un errore. Riprova."
+    },
+    "forgotLink": "Password dimenticata?",
+    "forgot": {
+      "title": "Password dimenticata",
+      "subtitle": "Inserisci l'e-mail della tua barca: ti invieremo un link per scegliere una nuova password.",
+      "button": "Ricevi il link",
+      "sent": "Se esiste un account con questa e-mail, ti abbiamo inviato un link. È valido per 1 ora (controlla anche lo spam).",
+      "back": "Torna all'accesso"
+    },
+    "newPassword": {
+      "title": "Nuova password",
+      "subtitle": "Scegli una nuova password per la tua barca.",
+      "button": "Salva la password"
+    },
+    "change": {
+      "title": "Cambia la mia password",
+      "current": "Password attuale",
+      "new": "Nuova password",
+      "confirm": "Conferma la nuova password",
+      "button": "Cambia la password",
+      "done": "Fatto: la tua password è stata cambiata.",
+      "weak": "⚠️ La tua password attuale è troppo debole. Cambiala qui sotto per proteggere la tua barca."
+    },
+    "pwErrors": {
+      "mismatch": "Le due nuove password non coincidono.",
+      "same": "La nuova password deve essere diversa da quella precedente.",
+      "currentWrong": "La password attuale non è corretta.",
+      "reauth": "Per la tua sicurezza, accedi di nuovo e riprova.",
+      "expired": "Questo link non è più valido. Richiedine uno nuovo."
     }
   },
   "account": {

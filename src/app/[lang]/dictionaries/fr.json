@@ -61,6 +61,35 @@
       "tooMany": "Trop de tentatives. Réessayez dans quelques minutes.",
       "link": "Ce lien de confirmation n'est plus valide. Reconnectez-vous.",
       "generic": "Une erreur est survenue. Réessayez."
+    },
+    "forgotLink": "Mot de passe oublié ?",
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "subtitle": "Indiquez l'e-mail de votre bateau : nous vous envoyons un lien pour choisir un nouveau mot de passe.",
+      "button": "Recevoir le lien",
+      "sent": "Si un compte existe avec cet e-mail, un lien vient de partir. Il est valable 1 heure (pensez aux spams).",
+      "back": "Retour à la connexion"
+    },
+    "newPassword": {
+      "title": "Nouveau mot de passe",
+      "subtitle": "Choisissez un nouveau mot de passe pour votre bateau.",
+      "button": "Enregistrer le mot de passe"
+    },
+    "change": {
+      "title": "Changer mon mot de passe",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "button": "Changer le mot de passe",
+      "done": "C'est fait : votre mot de passe a été changé.",
+      "weak": "⚠️ Votre mot de passe actuel est trop faible. Changez-le ci-dessous pour protéger votre bateau."
+    },
+    "pwErrors": {
+      "mismatch": "Les deux nouveaux mots de passe ne sont pas identiques.",
+      "same": "Le nouveau mot de passe doit être différent de l'ancien.",
+      "currentWrong": "Le mot de passe actuel est incorrect.",
+      "reauth": "Pour votre sécurité, reconnectez-vous puis réessayez.",
+      "expired": "Ce lien n'est plus valide. Demandez-en un nouveau."
     }
   },
   "account": {

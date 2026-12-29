@@ -61,6 +61,35 @@
       "tooMany": "Too many attempts. Please try again in a few minutes.",
       "link": "This confirmation link is no longer valid. Please sign in again.",
       "generic": "Something went wrong. Please try again."
+    },
+    "forgotLink": "Forgot your password?",
+    "forgot": {
+      "title": "Forgot your password",
+      "subtitle": "Enter your boat's email: we'll send you a link to choose a new password.",
+      "button": "Send me the link",
+      "sent": "If an account exists with this email, a link is on its way. It's valid for 1 hour (check your spam too).",
+      "back": "Back to sign in"
+    },
+    "newPassword": {
+      "title": "New password",
+      "subtitle": "Choose a new password for your boat.",
+      "button": "Save password"
+    },
+    "change": {
+      "title": "Change my password",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "button": "Change password",
+      "done": "Done: your password has been changed.",
+      "weak": "⚠️ Your current password is too weak. Change it below to protect your boat."
+    },
+    "pwErrors": {
+      "mismatch": "The two new passwords don't match.",
+      "same": "Your new password must be different from the old one.",
+      "currentWrong": "Your current password is incorrect.",
+      "reauth": "For your security, please sign in again and retry.",
+      "expired": "This link is no longer valid. Please request a new one."
     }
   },
   "account": {

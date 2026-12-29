@@ -61,6 +61,35 @@
       "tooMany": "Demasiados intentos. Vuelve a intentarlo en unos minutos.",
       "link": "Este enlace de confirmación ya no es válido. Vuelve a iniciar sesión.",
       "generic": "Se ha producido un error. Inténtalo de nuevo."
+    },
+    "forgotLink": "¿Has olvidado tu contraseña?",
+    "forgot": {
+      "title": "Contraseña olvidada",
+      "subtitle": "Indica el correo de tu barco: te enviaremos un enlace para elegir una nueva contraseña.",
+      "button": "Recibir el enlace",
+      "sent": "Si existe una cuenta con este correo, te hemos enviado un enlace. Es válido durante 1 hora (revisa también el spam).",
+      "back": "Volver al inicio de sesión"
+    },
+    "newPassword": {
+      "title": "Nueva contraseña",
+      "subtitle": "Elige una nueva contraseña para tu barco.",
+      "button": "Guardar la contraseña"
+    },
+    "change": {
+      "title": "Cambiar mi contraseña",
+      "current": "Contraseña actual",
+      "new": "Nueva contraseña",
+      "confirm": "Confirmar la nueva contraseña",
+      "button": "Cambiar la contraseña",
+      "done": "Hecho: tu contraseña ha sido cambiada.",
+      "weak": "⚠️ Tu contraseña actual es demasiado débil. Cámbiala aquí abajo para proteger tu barco."
+    },
+    "pwErrors": {
+      "mismatch": "Las dos contraseñas nuevas no coinciden.",
+      "same": "La nueva contraseña debe ser distinta de la anterior.",
+      "currentWrong": "La contraseña actual es incorrecta.",
+      "reauth": "Por tu seguridad, vuelve a iniciar sesión e inténtalo de nuevo.",
+      "expired": "Este enlace ya no es válido. Solicita uno nuevo."
     }
   },
   "account": {

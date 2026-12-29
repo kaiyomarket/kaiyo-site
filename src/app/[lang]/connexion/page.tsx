@@ -73,6 +73,13 @@ export default async function ConnexionPage({ params, searchParams }: PageProps<
                 />
                 {isSignup && <span className="mt-1 block text-xs font-normal text-foam/60">{dict.auth.passwordHint}</span>}
               </label>
+              {!isSignup && (
+                <p className="-mt-2 text-right text-sm">
+                  <Link href={`/${lang}/mot-de-passe-oublie`} className="text-lagoon hover:underline">
+                    {dict.auth.forgotLink}
+                  </Link>
+                </p>
+              )}
               <button type="submit" className="w-full rounded-full bg-sand py-3 font-bold text-deep transition hover:bg-white">
                 {isSignup ? dict.auth.signupButton : dict.auth.loginButton}
               </button>

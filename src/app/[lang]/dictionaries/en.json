@@ -144,7 +144,7 @@
       },
       "valide": {
         "title": "Your pontoon is approved 🎉",
-        "text": "Welcome to the port! Coming soon here: your listings, your stock and your orders (My Pontoon)."
+        "text": "Welcome to the port! Your listings, your stock and soon your orders are managed in My Pontoon."
       },
       "refuse": {
         "title": "Application declined",
@@ -164,7 +164,8 @@
       "countries": "Choose at least one shipping country.",
       "generic": "Something went wrong. Please try again."
     },
-    "sent": "Application sent! The Captain will review it."
+    "sent": "Application sent! The Captain will review it.",
+    "goPonton": "Open My Pontoon →"
   },
   "countries": {
     "FR": "France",
@@ -204,6 +205,94 @@
   "pontoonCta": {
     "open": "Run a shop? Open my pontoon",
     "mine": "My pontoon (The Slipway)",
-    "capitainerie": "🧭 Open the Harbour Office"
+    "capitainerie": "🧭 Open the Harbour Office",
+    "manage": "Manage My Pontoon"
+  },
+  "ponton": {
+    "kicker": "My Pontoon",
+    "title": "My listings",
+    "intro": "Put your items up for sale and manage your stock in one click.",
+    "newListing": "+ New listing",
+    "none": "No listings yet. Create the first one!",
+    "suspended": "Your pontoon is suspended: your listings are hidden and can no longer be edited. Contact the Captain.",
+    "status": {
+      "brouillon": "Draft",
+      "en_ligne": "Online",
+      "retiree": "Withdrawn"
+    },
+    "edit": "Edit",
+    "stock": "Stock",
+    "soldOut": "Sold out",
+    "minusOne": "−1",
+    "markSoldOut": "Sold out",
+    "restockPlaceholder": "Qty",
+    "restock": "Restock",
+    "noPhoto": "No photo",
+    "form": {
+      "titleNew": "New listing",
+      "titleEdit": "Edit listing",
+      "back": "← Back to my listings",
+      "category": "Category",
+      "chooseCategory": "Choose a category…",
+      "title": "Listing title",
+      "titlePlaceholder": "E.g. Yamashita Egi-Oh Q Live 3.0 squid jig",
+      "brand": "Brand (optional)",
+      "description": "Description",
+      "descriptionPlaceholder": "Features, tips for use…",
+      "saleTerms": "Terms of sale (optional)",
+      "saleTermsPlaceholder": "E.g. returns accepted within 14 days if the item is unused.",
+      "variants": "Variants (size, weight, colour…)",
+      "variantsHint": "Only one version? Keep one line, e.g. “One model”. The weight is used to calculate shipping.",
+      "variantLabel": "Variant name",
+      "variantPlaceholder": "E.g. 3.0 – Red",
+      "price": "Price incl. VAT (€)",
+      "stock": "Stock",
+      "weight": "Packed weight (g)",
+      "addVariant": "+ Add a variant",
+      "removeVariant": "Remove this variant",
+      "create": "Save and add photos",
+      "save": "Save changes"
+    },
+    "photos": {
+      "title": "Photos",
+      "hint": "6 photos maximum. The first one is the main photo. They are made lighter automatically before upload.",
+      "add": "+ Add photos",
+      "uploading": "Uploading…",
+      "remove": "Remove",
+      "main": "Main",
+      "makeMain": "Move to first",
+      "full": "You have reached 6 photos.",
+      "error": "A photo upload failed. Try again with a JPG or PNG image."
+    },
+    "publish": {
+      "title": "Visibility",
+      "online": "Your listing is visible to customers.",
+      "draft": "Draft: only you can see this listing.",
+      "withdrawn": "Withdrawn: the listing is no longer visible to customers.",
+      "publish": "Put online",
+      "unpublish": "Back to draft",
+      "withdraw": "Withdraw from sale",
+      "delete": "Delete listing",
+      "deleteWarning": "Deletion is permanent (listing, variants and photos).",
+      "deleteConfirm": "Yes, delete permanently"
+    },
+    "ok": {
+      "cree": "Listing created. Now add your photos, then put it online.",
+      "enregistre": "Changes saved.",
+      "en_ligne": "Your listing is online 🎉",
+      "brouillon": "Listing moved back to draft.",
+      "retiree": "Listing withdrawn from sale.",
+      "supprimee": "Listing deleted.",
+      "stock": "Stock updated."
+    },
+    "errors": {
+      "missing": "Fill in the title (at least 3 characters), the category and at least one complete variant.",
+      "price": "A price is not valid (example: 9.90).",
+      "weight": "Enter the packed weight in grams (whole number).",
+      "stockValue": "Stock must be a positive whole number.",
+      "photo": "Add at least one photo before putting it online.",
+      "variant": "Add at least one variant before putting it online.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

@@ -144,7 +144,7 @@
       },
       "valide": {
         "title": "Tu pantalán está validado 🎉",
-        "text": "¡Bienvenido al puerto! Muy pronto aquí: tus anuncios, tu stock y tus pedidos (Mi Pantalán)."
+        "text": "¡Bienvenido al puerto! Tus anuncios, tu stock y pronto tus pedidos se gestionan en Mi Pantalán."
       },
       "refuse": {
         "title": "Solicitud rechazada",
@@ -164,7 +164,8 @@
       "countries": "Elige al menos un país de envío.",
       "generic": "Se ha producido un error. Inténtalo de nuevo."
     },
-    "sent": "¡Solicitud enviada! El Capitán la revisará."
+    "sent": "¡Solicitud enviada! El Capitán la revisará.",
+    "goPonton": "Abrir Mi Pantalán →"
   },
   "countries": {
     "FR": "Francia",
@@ -204,6 +205,94 @@
   "pontoonCta": {
     "open": "¿Tienes una tienda? Abrir mi pantalán",
     "mine": "Mi pantalán (La Grada)",
-    "capitainerie": "🧭 Abrir la Capitanía"
+    "capitainerie": "🧭 Abrir la Capitanía",
+    "manage": "Gestionar Mi Pantalán"
+  },
+  "ponton": {
+    "kicker": "Mi Pantalán",
+    "title": "Mis anuncios",
+    "intro": "Pon tus artículos a la venta y gestiona tu stock con un clic.",
+    "newListing": "+ Nuevo anuncio",
+    "none": "Aún no hay anuncios. ¡Crea el primero!",
+    "suspended": "Tu pantalán está suspendido: tus anuncios están ocultos y ya no se pueden modificar. Contacta con el Capitán.",
+    "status": {
+      "brouillon": "Borrador",
+      "en_ligne": "En línea",
+      "retiree": "Retirado"
+    },
+    "edit": "Editar",
+    "stock": "Stock",
+    "soldOut": "Agotado",
+    "minusOne": "−1",
+    "markSoldOut": "Agotado",
+    "restockPlaceholder": "Cant.",
+    "restock": "Reponer",
+    "noPhoto": "Sin foto",
+    "form": {
+      "titleNew": "Nuevo anuncio",
+      "titleEdit": "Editar el anuncio",
+      "back": "← Volver a mis anuncios",
+      "category": "Categoría",
+      "chooseCategory": "Elige una categoría…",
+      "title": "Título del anuncio",
+      "titlePlaceholder": "Ej.: Jibionera Yamashita Egi-Oh Q Live 3.0",
+      "brand": "Marca (opcional)",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Características, consejos de uso…",
+      "saleTerms": "Condiciones de venta (opcional)",
+      "saleTermsPlaceholder": "Ej.: devoluciones aceptadas en 14 días si el artículo no se ha usado.",
+      "variants": "Variantes (talla, peso, color…)",
+      "variantsHint": "¿Una sola versión? Deja una línea, por ejemplo «Modelo único». El peso sirve para calcular el envío.",
+      "variantLabel": "Nombre de la variante",
+      "variantPlaceholder": "Ej.: 3.0 – Rojo",
+      "price": "Precio IVA incl. (€)",
+      "stock": "Stock",
+      "weight": "Peso embalado (g)",
+      "addVariant": "+ Añadir una variante",
+      "removeVariant": "Eliminar esta variante",
+      "create": "Guardar y añadir las fotos",
+      "save": "Guardar los cambios"
+    },
+    "photos": {
+      "title": "Fotos",
+      "hint": "6 fotos como máximo. La primera es la foto principal. Se aligeran automáticamente antes del envío.",
+      "add": "+ Añadir fotos",
+      "uploading": "Enviando…",
+      "remove": "Quitar",
+      "main": "Principal",
+      "makeMain": "Poner primero",
+      "full": "Has llegado a 6 fotos.",
+      "error": "El envío de una foto ha fallado. Inténtalo con una imagen JPG o PNG."
+    },
+    "publish": {
+      "title": "Visibilidad",
+      "online": "Tu anuncio es visible para los clientes.",
+      "draft": "Borrador: solo tú ves este anuncio.",
+      "withdrawn": "Retirado: el anuncio ya no es visible para los clientes.",
+      "publish": "Publicar",
+      "unpublish": "Volver a borrador",
+      "withdraw": "Retirar de la venta",
+      "delete": "Eliminar el anuncio",
+      "deleteWarning": "La eliminación es definitiva (anuncio, variantes y fotos).",
+      "deleteConfirm": "Sí, eliminar definitivamente"
+    },
+    "ok": {
+      "cree": "Anuncio creado. Añade ahora tus fotos y luego publícalo.",
+      "enregistre": "Cambios guardados.",
+      "en_ligne": "Tu anuncio está en línea 🎉",
+      "brouillon": "Anuncio vuelto a borrador.",
+      "retiree": "Anuncio retirado de la venta.",
+      "supprimee": "Anuncio eliminado.",
+      "stock": "Stock actualizado."
+    },
+    "errors": {
+      "missing": "Rellena el título (3 caracteres mínimo), la categoría y al menos una variante completa.",
+      "price": "Un precio no es válido (ejemplo: 9,90).",
+      "weight": "Indica el peso embalado en gramos (número entero).",
+      "stockValue": "El stock debe ser un número entero positivo.",
+      "photo": "Añade al menos una foto antes de publicar.",
+      "variant": "Añade al menos una variante antes de publicar.",
+      "generic": "Ha ocurrido un error. Inténtalo de nuevo."
+    }
   }
 }

@@ -144,7 +144,7 @@
       },
       "valide": {
         "title": "Il tuo pontile è convalidato 🎉",
-        "text": "Benvenuto al porto! Presto qui: i tuoi annunci, il tuo stock e i tuoi ordini (Il mio Pontile)."
+        "text": "Benvenuto al porto! I tuoi annunci, il tuo stock e presto i tuoi ordini si gestiscono nel mio Pontile."
       },
       "refuse": {
         "title": "Richiesta rifiutata",
@@ -164,7 +164,8 @@
       "countries": "Scegli almeno un paese di spedizione.",
       "generic": "Si è verificato un errore. Riprova."
     },
-    "sent": "Richiesta inviata! Il Capitano la esaminerà."
+    "sent": "Richiesta inviata! Il Capitano la esaminerà.",
+    "goPonton": "Apri il mio Pontile →"
   },
   "countries": {
     "FR": "Francia",
@@ -204,6 +205,94 @@
   "pontoonCta": {
     "open": "Hai un negozio? Apri il mio pontile",
     "mine": "Il mio pontile (Lo Scalo)",
-    "capitainerie": "🧭 Apri la Capitaneria"
+    "capitainerie": "🧭 Apri la Capitaneria",
+    "manage": "Gestisci il mio Pontile"
+  },
+  "ponton": {
+    "kicker": "Il mio Pontile",
+    "title": "I miei annunci",
+    "intro": "Metti in vendita i tuoi articoli e gestisci lo stock con un clic.",
+    "newListing": "+ Nuovo annuncio",
+    "none": "Nessun annuncio per ora. Crea il primo!",
+    "suspended": "Il tuo pontile è sospeso: i tuoi annunci sono nascosti e non possono più essere modificati. Contatta il Capitano.",
+    "status": {
+      "brouillon": "Bozza",
+      "en_ligne": "Online",
+      "retiree": "Ritirato"
+    },
+    "edit": "Modifica",
+    "stock": "Stock",
+    "soldOut": "Esaurito",
+    "minusOne": "−1",
+    "markSoldOut": "Esaurito",
+    "restockPlaceholder": "Qtà",
+    "restock": "Rifornire",
+    "noPhoto": "Nessuna foto",
+    "form": {
+      "titleNew": "Nuovo annuncio",
+      "titleEdit": "Modifica l'annuncio",
+      "back": "← Torna ai miei annunci",
+      "category": "Categoria",
+      "chooseCategory": "Scegli una categoria…",
+      "title": "Titolo dell'annuncio",
+      "titlePlaceholder": "Es.: Totanara Yamashita Egi-Oh Q Live 3.0",
+      "brand": "Marca (facoltativo)",
+      "description": "Descrizione",
+      "descriptionPlaceholder": "Caratteristiche, consigli d'uso…",
+      "saleTerms": "Condizioni di vendita (facoltativo)",
+      "saleTermsPlaceholder": "Es.: resi accettati entro 14 giorni se l'articolo non è stato usato.",
+      "variants": "Varianti (misura, grammatura, colore…)",
+      "variantsHint": "Una sola versione? Lascia una riga, ad esempio «Modello unico». Il peso serve a calcolare la spedizione.",
+      "variantLabel": "Nome della variante",
+      "variantPlaceholder": "Es.: 3.0 – Rosso",
+      "price": "Prezzo IVA incl. (€)",
+      "stock": "Stock",
+      "weight": "Peso imballato (g)",
+      "addVariant": "+ Aggiungi una variante",
+      "removeVariant": "Elimina questa variante",
+      "create": "Salva e aggiungi le foto",
+      "save": "Salva le modifiche"
+    },
+    "photos": {
+      "title": "Foto",
+      "hint": "6 foto al massimo. La prima è la foto principale. Vengono alleggerite automaticamente prima dell'invio.",
+      "add": "+ Aggiungi foto",
+      "uploading": "Invio in corso…",
+      "remove": "Rimuovi",
+      "main": "Principale",
+      "makeMain": "Metti per prima",
+      "full": "Hai raggiunto 6 foto.",
+      "error": "L'invio di una foto non è riuscito. Riprova con un'immagine JPG o PNG."
+    },
+    "publish": {
+      "title": "Visibilità",
+      "online": "Il tuo annuncio è visibile ai clienti.",
+      "draft": "Bozza: solo tu vedi questo annuncio.",
+      "withdrawn": "Ritirato: l'annuncio non è più visibile ai clienti.",
+      "publish": "Metti online",
+      "unpublish": "Rimetti in bozza",
+      "withdraw": "Ritira dalla vendita",
+      "delete": "Elimina l'annuncio",
+      "deleteWarning": "L'eliminazione è definitiva (annuncio, varianti e foto).",
+      "deleteConfirm": "Sì, elimina definitivamente"
+    },
+    "ok": {
+      "cree": "Annuncio creato. Aggiungi ora le foto, poi mettilo online.",
+      "enregistre": "Modifiche salvate.",
+      "en_ligne": "Il tuo annuncio è online 🎉",
+      "brouillon": "Annuncio rimesso in bozza.",
+      "retiree": "Annuncio ritirato dalla vendita.",
+      "supprimee": "Annuncio eliminato.",
+      "stock": "Stock aggiornato."
+    },
+    "errors": {
+      "missing": "Compila il titolo (minimo 3 caratteri), la categoria e almeno una variante completa.",
+      "price": "Un prezzo non è valido (esempio: 9,90).",
+      "weight": "Indica il peso imballato in grammi (numero intero).",
+      "stockValue": "Lo stock deve essere un numero intero positivo.",
+      "photo": "Aggiungi almeno una foto prima di metterlo online.",
+      "variant": "Aggiungi almeno una variante prima di metterlo online.",
+      "generic": "Si è verificato un errore. Riprova."
+    }
   }
 }

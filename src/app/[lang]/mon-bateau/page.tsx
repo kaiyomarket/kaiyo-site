@@ -75,6 +75,11 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
               {dict.pontoonCta.capitainerie}
             </Link>
           )}
+          {(shop?.status === "valide" || shop?.status === "suspendu") && (
+            <Link href={`/${lang}/mon-ponton`} className="rounded-full bg-sand px-6 py-3 text-center font-bold text-deep transition hover:bg-white">
+              🏪 {dict.pontoonCta.manage}
+            </Link>
+          )}
           {shop ? (
             <Link href={`/${lang}/la-cale`} className="rounded-2xl border border-white/15 bg-deep/70 px-5 py-3 transition hover:bg-white/10">
               <span className="block font-bold">⚓ {dict.pontoonCta.mine} : {shop.name}</span>
@@ -99,7 +104,7 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
         >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
             <h2 className="text-lg font-bold">🔐 {dict.auth.change.title}</h2>
-            <span aria-hidden className="text-foam/70 transition group-open:rotate-90">▸</span>
+            <span aria-hidden className="text-2xl leading-none text-foam/80 transition group-open:rotate-90">▸</span>
           </summary>
           <div className="px-6 pb-6">
           {errorCode && <Notice tone="error">{pwErrors[errorCode] ?? pwErrors.generic}</Notice>}

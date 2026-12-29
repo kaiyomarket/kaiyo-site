@@ -144,7 +144,7 @@
       },
       "valide": {
         "title": "Votre ponton est validé 🎉",
-        "text": "Bienvenue au port ! Bientôt ici : vos annonces, votre stock et vos commandes (Mon Ponton)."
+        "text": "Bienvenue au port ! Vos annonces, votre stock et bientôt vos commandes se gèrent dans Mon Ponton."
       },
       "refuse": {
         "title": "Demande refusée",
@@ -164,7 +164,8 @@
       "countries": "Choisissez au moins un pays de livraison.",
       "generic": "Une erreur est survenue. Réessayez."
     },
-    "sent": "Demande envoyée ! Le Capitaine va l'examiner."
+    "sent": "Demande envoyée ! Le Capitaine va l'examiner.",
+    "goPonton": "Ouvrir Mon Ponton →"
   },
   "countries": {
     "FR": "France",
@@ -204,6 +205,94 @@
   "pontoonCta": {
     "open": "Vous êtes un magasin ? Ouvrir mon ponton",
     "mine": "Mon ponton (La Cale)",
-    "capitainerie": "🧭 Ouvrir la Capitainerie"
+    "capitainerie": "🧭 Ouvrir la Capitainerie",
+    "manage": "Gérer Mon Ponton"
+  },
+  "ponton": {
+    "kicker": "Mon Ponton",
+    "title": "Mes annonces",
+    "intro": "Mettez vos articles en vente et gérez votre stock en un clic.",
+    "newListing": "+ Nouvelle annonce",
+    "none": "Aucune annonce pour l'instant. Créez la première !",
+    "suspended": "Votre ponton est suspendu : vos annonces sont masquées et ne peuvent plus être modifiées. Contactez le Capitaine.",
+    "status": {
+      "brouillon": "Brouillon",
+      "en_ligne": "En ligne",
+      "retiree": "Retirée"
+    },
+    "edit": "Modifier",
+    "stock": "Stock",
+    "soldOut": "Épuisé",
+    "minusOne": "−1",
+    "markSoldOut": "Épuisé",
+    "restockPlaceholder": "Qté",
+    "restock": "Réapprovisionner",
+    "noPhoto": "Pas de photo",
+    "form": {
+      "titleNew": "Nouvelle annonce",
+      "titleEdit": "Modifier l'annonce",
+      "back": "← Retour à mes annonces",
+      "category": "Catégorie",
+      "chooseCategory": "Choisir une catégorie…",
+      "title": "Titre de l'annonce",
+      "titlePlaceholder": "Ex. : Turlutte Yamashita Egi-Oh Q Live 3.0",
+      "brand": "Marque (facultatif)",
+      "description": "Description",
+      "descriptionPlaceholder": "Caractéristiques, conseils d'utilisation…",
+      "saleTerms": "Conditions de vente (facultatif)",
+      "saleTermsPlaceholder": "Ex. : retours acceptés sous 14 jours si l'article n'a pas servi.",
+      "variants": "Variantes (taille, grammage, couleur…)",
+      "variantsHint": "Une seule version ? Gardez une ligne, par exemple « Modèle unique ». Le poids sert à calculer l'envoi.",
+      "variantLabel": "Nom de la variante",
+      "variantPlaceholder": "Ex. : 3.0 – Rouge",
+      "price": "Prix TTC (€)",
+      "stock": "Stock",
+      "weight": "Poids emballé (g)",
+      "addVariant": "+ Ajouter une variante",
+      "removeVariant": "Supprimer cette variante",
+      "create": "Enregistrer et ajouter les photos",
+      "save": "Enregistrer les modifications"
+    },
+    "photos": {
+      "title": "Photos",
+      "hint": "6 photos maximum. La première est la photo principale. Elles sont allégées automatiquement avant l'envoi.",
+      "add": "+ Ajouter des photos",
+      "uploading": "Envoi en cours…",
+      "remove": "Retirer",
+      "main": "Principale",
+      "makeMain": "Mettre en premier",
+      "full": "Vous avez atteint 6 photos.",
+      "error": "L'envoi d'une photo a échoué. Réessayez avec une image JPG ou PNG."
+    },
+    "publish": {
+      "title": "Visibilité",
+      "online": "Votre annonce est visible par les clients.",
+      "draft": "Brouillon : seul vous voyez cette annonce.",
+      "withdrawn": "Retirée : l'annonce n'est plus visible par les clients.",
+      "publish": "Mettre en ligne",
+      "unpublish": "Repasser en brouillon",
+      "withdraw": "Retirer de la vente",
+      "delete": "Supprimer l'annonce",
+      "deleteWarning": "La suppression est définitive (annonce, variantes et photos).",
+      "deleteConfirm": "Oui, supprimer définitivement"
+    },
+    "ok": {
+      "cree": "Annonce créée. Ajoutez maintenant vos photos, puis mettez-la en ligne.",
+      "enregistre": "Modifications enregistrées.",
+      "en_ligne": "Votre annonce est en ligne 🎉",
+      "brouillon": "Annonce repassée en brouillon.",
+      "retiree": "Annonce retirée de la vente.",
+      "supprimee": "Annonce supprimée.",
+      "stock": "Stock mis à jour."
+    },
+    "errors": {
+      "missing": "Remplissez le titre (3 caractères minimum), la catégorie et au moins une variante complète.",
+      "price": "Un prix n'est pas valide (exemple : 9,90).",
+      "weight": "Indiquez le poids emballé en grammes (nombre entier).",
+      "stockValue": "Le stock doit être un nombre entier positif.",
+      "photo": "Ajoutez au moins une photo avant la mise en ligne.",
+      "variant": "Ajoutez au moins une variante avant la mise en ligne.",
+      "generic": "Une erreur est survenue. Réessayez."
+    }
   }
 }

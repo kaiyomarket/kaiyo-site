@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { buttonClass, inputClass, Notice } from "@/components/AuthCard";
 import SiteHeader from "@/components/SiteHeader";
@@ -67,6 +68,11 @@ export default async function LaCalePage({ params, searchParams }: PageProps<"/[
               </div>
             </div>
             <p className="mt-3 text-foam/85">{statusText.text}</p>
+            {status === "valide" && (
+              <Link href={`/${lang}/mon-ponton`} className="mt-4 inline-block rounded-full bg-sand px-5 py-2.5 font-bold text-deep transition hover:bg-white">
+                {t.goPonton}
+              </Link>
+            )}
             {shop.review_note && (status === "refuse" || status === "suspendu") && (
               <p className="mt-2 rounded-xl bg-abyss/50 px-4 py-3 italic">« {shop.review_note} »</p>
             )}

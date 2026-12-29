@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { PHOTO_MAX } from "@/lib/listings";
 import { publicStorageUrl } from "@/lib/storage";
@@ -29,6 +29,9 @@ async function compress(file: File): Promise<Blob> {
 // Photos d'une annonce : envoyées directement au stockage (dossier de l'utilisateur), 6 maximum.
 export default function PhotoManager({ listingId, userId, photos, ui }: { listingId: string; userId: string; photos: Photo[]; ui: Ui }) {
   const router = useRouter();
+  const pathname = usePathname();
+  // Après un changement de photos : on recharge la page sans les anciens messages (ex. « Ajoutez au moins une photo »).
+  const refresh = () => router.replace(`${pathname}#photos`, { scroll: false });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const sorted = [...photos].sort((a, b) => a.position - b.position);
@@ -57,7 +60,7 @@ export default function PhotoManager({ listingId, userId, photos, ui }: { listin
       }
     }
     setBusy(false);
-    router.refresh();
+    refresh();
   }
 
   async function remove(photo: Photo) {
@@ -67,7 +70,7 @@ export default function PhotoManager({ listingId, userId, photos, ui }: { listin
     if (!e) await supabase.storage.from("photos").remove([photo.path]);
     else setError(true);
     setBusy(false);
-    router.refresh();
+    refresh();
   }
 
   async function makeMain(photo: Photo) {
@@ -77,7 +80,7 @@ export default function PhotoManager({ listingId, userId, photos, ui }: { listin
     const { error: e } = await supabase.from("listing_photos").update({ position: first - 1 }).eq("id", photo.id);
     if (e) setError(true);
     setBusy(false);
-    router.refresh();
+    refresh();
   }
 
   return (

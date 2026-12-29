@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { buttonClass, Notice } from "@/components/AuthCard";
 import { NewPasswordFields, PasswordInput } from "@/components/PasswordFields";
@@ -29,6 +30,10 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
     .select("display_name, role, created_at")
     .eq("id", auth.user.id)
     .single();
+
+  // Ponton éventuel de cet utilisateur (lisible seulement par lui et le Capitaine).
+  const { data: shop } = await supabase.from("shops").select("name, status").eq("owner_id", auth.user.id).maybeSingle();
+  const shopStatus = shop ? (dict.cale.status as Record<string, { title: string }>)[shop.status]?.title : undefined;
 
   const roles = dict.account.roles as Record<string, string>;
   const since = profile?.created_at
@@ -63,6 +68,26 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
             <dd className="font-semibold">{since}</dd>
           </div>
         </dl>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {profile?.role === "capitaine" && (
+            <Link href={`/${lang}/capitainerie`} className="rounded-full bg-sand px-6 py-3 text-center font-bold text-deep transition hover:bg-white">
+              {dict.pontoonCta.capitainerie}
+            </Link>
+          )}
+          {shop ? (
+            <Link href={`/${lang}/la-cale`} className="rounded-2xl border border-white/15 bg-deep/70 px-5 py-3 transition hover:bg-white/10">
+              <span className="block font-bold">⚓ {dict.pontoonCta.mine} : {shop.name}</span>
+              <span className="block text-sm text-foam/75">{shopStatus}</span>
+            </Link>
+          ) : (
+            profile?.role !== "capitaine" && (
+              <Link href={`/${lang}/la-cale`} className="rounded-full border border-sand/60 px-6 py-3 text-center font-bold text-sand transition hover:bg-sand hover:text-deep">
+                🏪 {dict.pontoonCta.open}
+              </Link>
+            )
+          )}
+        </div>
 
         <p className="mt-6 rounded-2xl bg-lagoon/10 px-5 py-4 text-foam/85">🧭 {dict.account.soon}</p>
 

@@ -116,5 +116,94 @@
     },
     "soon": "Presto qui: i tuoi ordini, i tuoi messaggi VHF e i tuoi scali.",
     "logout": "Lascia il porto (esci)"
+  },
+  "cale": {
+    "kicker": "Lo Scalo",
+    "title": "Ormeggia il tuo pontile su Kaiyo",
+    "intro": "Hai un negozio di pesca? Iscrivilo qui. Il Capitano verifica ogni richiesta prima dell'apertura del tuo pontile.",
+    "onlyFrance": "Per ora Kaiyo accoglie i negozi con sede in Francia. Spagna e Italia arriveranno presto.",
+    "fields": {
+      "name": "Nome del negozio",
+      "legalName": "Ragione sociale",
+      "siret": "Numero SIRET (14 cifre)",
+      "address": "Indirizzo",
+      "postalCode": "CAP",
+      "city": "Città",
+      "phone": "Telefono",
+      "contactEmail": "E-mail di contatto del negozio",
+      "description": "Presentazione del negozio (facoltativa)",
+      "logo": "Logo (PNG, JPG o WebP, max 2 MB, facoltativo)",
+      "shipCountries": "Paesi in cui spedisci"
+    },
+    "submit": "Invia la mia richiesta",
+    "resubmit": "Correggi e reinvia la mia richiesta",
+    "status": {
+      "en_attente": {
+        "title": "Richiesta in verifica ⏳",
+        "text": "Il Capitano sta esaminando la tua richiesta. Il tuo pontile aprirà non appena sarà convalidata."
+      },
+      "valide": {
+        "title": "Il tuo pontile è convalidato 🎉",
+        "text": "Benvenuto al porto! Presto qui: i tuoi annunci, il tuo stock e i tuoi ordini (Il mio Pontile)."
+      },
+      "refuse": {
+        "title": "Richiesta rifiutata",
+        "text": "Motivo del Capitano:"
+      },
+      "suspendu": {
+        "title": "Pontile sospeso",
+        "text": "Il tuo pontile è temporaneamente chiuso. Motivo del Capitano:"
+      }
+    },
+    "errors": {
+      "missing": "Compila tutti i campi obbligatori.",
+      "siret": "Questo numero SIRET non è valido (controlla le 14 cifre).",
+      "siretTaken": "Questo SIRET è già registrato su Kaiyo.",
+      "postalCode": "Il CAP deve contenere 5 cifre.",
+      "logo": "Il logo deve essere un'immagine PNG, JPG o WebP di massimo 2 MB.",
+      "countries": "Scegli almeno un paese di spedizione.",
+      "generic": "Si è verificato un errore. Riprova."
+    },
+    "sent": "Richiesta inviata! Il Capitano la esaminerà."
+  },
+  "countries": {
+    "FR": "Francia",
+    "ES": "Spagna",
+    "IT": "Italia",
+    "BE": "Belgio",
+    "LU": "Lussemburgo",
+    "PT": "Portogallo",
+    "DE": "Germania",
+    "NL": "Paesi Bassi"
+  },
+  "capitainerie": {
+    "kicker": "Capitaneria",
+    "title": "Le richieste dei negozi",
+    "intro": "Convalida o rifiuta i pontili prima della loro apertura.",
+    "tabs": {
+      "en_attente": "In attesa",
+      "valide": "Convalidati",
+      "refuse": "Rifiutati",
+      "suspendu": "Sospesi"
+    },
+    "none": "Nessun pontile in questa categoria.",
+    "submittedOn": "Richiesta del",
+    "siret": "SIRET",
+    "contact": "Contatto",
+    "ships": "Spedisce in",
+    "note": "Nota del Capitano",
+    "approve": "✅ Convalida",
+    "refuse": "❌ Rifiuta",
+    "suspend": "⏸️ Sospendi",
+    "reactivate": "✅ Riattiva",
+    "notePlaceholder": "Motivo (obbligatorio per rifiutare o sospendere)",
+    "noteRequired": "Indica un motivo per rifiutare o sospendere.",
+    "done": "Decisione registrata.",
+    "checkSiret": "Verifica nell'elenco delle imprese"
+  },
+  "pontoonCta": {
+    "open": "Hai un negozio? Apri il mio pontile",
+    "mine": "Il mio pontile (Lo Scalo)",
+    "capitainerie": "🧭 Apri la Capitaneria"
   }
 }

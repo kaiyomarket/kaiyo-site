@@ -116,5 +116,94 @@
     },
     "soon": "Muy pronto aquí: tus pedidos, tus mensajes VHF y tus escalas.",
     "logout": "Salir del puerto (cerrar sesión)"
+  },
+  "cale": {
+    "kicker": "La Grada",
+    "title": "Amarra tu pantalán en Kaiyo",
+    "intro": "¿Tienes una tienda de pesca? Inscríbela aquí. El Capitán revisa cada solicitud antes de abrir tu pantalán.",
+    "onlyFrance": "Por ahora, Kaiyo acoge tiendas situadas en Francia. España e Italia llegarán muy pronto.",
+    "fields": {
+      "name": "Nombre de la tienda",
+      "legalName": "Razón social",
+      "siret": "Número SIRET (14 cifras)",
+      "address": "Dirección",
+      "postalCode": "Código postal",
+      "city": "Ciudad",
+      "phone": "Teléfono",
+      "contactEmail": "Correo de contacto de la tienda",
+      "description": "Presentación de la tienda (opcional)",
+      "logo": "Logotipo (PNG, JPG o WebP, máx. 2 MB, opcional)",
+      "shipCountries": "Países a los que envías"
+    },
+    "submit": "Enviar mi solicitud",
+    "resubmit": "Corregir y reenviar mi solicitud",
+    "status": {
+      "en_attente": {
+        "title": "Solicitud en revisión ⏳",
+        "text": "El Capitán está revisando tu solicitud. Tu pantalán se abrirá en cuanto sea validada."
+      },
+      "valide": {
+        "title": "Tu pantalán está validado 🎉",
+        "text": "¡Bienvenido al puerto! Muy pronto aquí: tus anuncios, tu stock y tus pedidos (Mi Pantalán)."
+      },
+      "refuse": {
+        "title": "Solicitud rechazada",
+        "text": "Motivo del Capitán:"
+      },
+      "suspendu": {
+        "title": "Pantalán suspendido",
+        "text": "Tu pantalán está cerrado temporalmente. Motivo del Capitán:"
+      }
+    },
+    "errors": {
+      "missing": "Rellena todos los campos obligatorios.",
+      "siret": "Este número SIRET no es válido (revisa las 14 cifras).",
+      "siretTaken": "Este SIRET ya está registrado en Kaiyo.",
+      "postalCode": "El código postal debe tener 5 cifras.",
+      "logo": "El logotipo debe ser una imagen PNG, JPG o WebP de 2 MB como máximo.",
+      "countries": "Elige al menos un país de envío.",
+      "generic": "Se ha producido un error. Inténtalo de nuevo."
+    },
+    "sent": "¡Solicitud enviada! El Capitán la revisará."
+  },
+  "countries": {
+    "FR": "Francia",
+    "ES": "España",
+    "IT": "Italia",
+    "BE": "Bélgica",
+    "LU": "Luxemburgo",
+    "PT": "Portugal",
+    "DE": "Alemania",
+    "NL": "Países Bajos"
+  },
+  "capitainerie": {
+    "kicker": "Capitanía",
+    "title": "Las solicitudes de las tiendas",
+    "intro": "Valida o rechaza los pantalanes antes de su apertura.",
+    "tabs": {
+      "en_attente": "Pendientes",
+      "valide": "Validados",
+      "refuse": "Rechazados",
+      "suspendu": "Suspendidos"
+    },
+    "none": "Ningún pantalán en esta categoría.",
+    "submittedOn": "Solicitud del",
+    "siret": "SIRET",
+    "contact": "Contacto",
+    "ships": "Envía a",
+    "note": "Nota del Capitán",
+    "approve": "✅ Validar",
+    "refuse": "❌ Rechazar",
+    "suspend": "⏸️ Suspender",
+    "reactivate": "✅ Reactivar",
+    "notePlaceholder": "Motivo (obligatorio para rechazar o suspender)",
+    "noteRequired": "Indica un motivo para rechazar o suspender.",
+    "done": "Decisión guardada.",
+    "checkSiret": "Comprobar en el directorio de empresas"
+  },
+  "pontoonCta": {
+    "open": "¿Tienes una tienda? Abrir mi pantalán",
+    "mine": "Mi pantalán (La Grada)",
+    "capitainerie": "🧭 Abrir la Capitanía"
   }
 }

@@ -116,5 +116,94 @@
     },
     "soon": "Bientôt ici : vos commandes, vos messages VHF et vos escales.",
     "logout": "Quitter le port (se déconnecter)"
+  },
+  "cale": {
+    "kicker": "La Cale",
+    "title": "Amarrez votre ponton à Kaiyo",
+    "intro": "Vous êtes un magasin de pêche ? Inscrivez-le ici. Le Capitaine vérifie chaque demande avant l'ouverture de votre ponton.",
+    "onlyFrance": "Pour le moment, Kaiyo accueille les magasins installés en France. L'Espagne et l'Italie arrivent bientôt.",
+    "fields": {
+      "name": "Nom du magasin",
+      "legalName": "Raison sociale",
+      "siret": "Numéro SIRET (14 chiffres)",
+      "address": "Adresse",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "phone": "Téléphone",
+      "contactEmail": "E-mail de contact du magasin",
+      "description": "Présentation du magasin (facultatif)",
+      "logo": "Logo (PNG, JPG ou WebP, 2 Mo max, facultatif)",
+      "shipCountries": "Pays vers lesquels vous livrez"
+    },
+    "submit": "Envoyer ma demande",
+    "resubmit": "Corriger et renvoyer ma demande",
+    "status": {
+      "en_attente": {
+        "title": "Demande en cours de vérification ⏳",
+        "text": "Le Capitaine examine votre demande. Votre ponton ouvrira dès qu'elle sera validée."
+      },
+      "valide": {
+        "title": "Votre ponton est validé 🎉",
+        "text": "Bienvenue au port ! Bientôt ici : vos annonces, votre stock et vos commandes (Mon Ponton)."
+      },
+      "refuse": {
+        "title": "Demande refusée",
+        "text": "Motif du Capitaine :"
+      },
+      "suspendu": {
+        "title": "Ponton suspendu",
+        "text": "Votre ponton est temporairement fermé. Motif du Capitaine :"
+      }
+    },
+    "errors": {
+      "missing": "Merci de remplir tous les champs obligatoires.",
+      "siret": "Ce numéro SIRET n'est pas valide (vérifiez les 14 chiffres).",
+      "siretTaken": "Ce SIRET est déjà inscrit sur Kaiyo.",
+      "postalCode": "Le code postal doit contenir 5 chiffres.",
+      "logo": "Le logo doit être une image PNG, JPG ou WebP de 2 Mo maximum.",
+      "countries": "Choisissez au moins un pays de livraison.",
+      "generic": "Une erreur est survenue. Réessayez."
+    },
+    "sent": "Demande envoyée ! Le Capitaine va l'examiner."
+  },
+  "countries": {
+    "FR": "France",
+    "ES": "Espagne",
+    "IT": "Italie",
+    "BE": "Belgique",
+    "LU": "Luxembourg",
+    "PT": "Portugal",
+    "DE": "Allemagne",
+    "NL": "Pays-Bas"
+  },
+  "capitainerie": {
+    "kicker": "Capitainerie",
+    "title": "Les demandes des magasins",
+    "intro": "Validez ou refusez les pontons avant leur ouverture.",
+    "tabs": {
+      "en_attente": "En attente",
+      "valide": "Validés",
+      "refuse": "Refusés",
+      "suspendu": "Suspendus"
+    },
+    "none": "Aucun ponton dans cette catégorie.",
+    "submittedOn": "Demande du",
+    "siret": "SIRET",
+    "contact": "Contact",
+    "ships": "Livre vers",
+    "note": "Note du Capitaine",
+    "approve": "✅ Valider",
+    "refuse": "❌ Refuser",
+    "suspend": "⏸️ Suspendre",
+    "reactivate": "✅ Réactiver",
+    "notePlaceholder": "Motif (obligatoire pour refuser ou suspendre)",
+    "noteRequired": "Indiquez un motif pour refuser ou suspendre.",
+    "done": "Décision enregistrée.",
+    "checkSiret": "Vérifier sur l'annuaire des entreprises"
+  },
+  "pontoonCta": {
+    "open": "Vous êtes un magasin ? Ouvrir mon ponton",
+    "mine": "Mon ponton (La Cale)",
+    "capitainerie": "🧭 Ouvrir la Capitainerie"
   }
 }

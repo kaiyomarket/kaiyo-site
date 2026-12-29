@@ -116,5 +116,94 @@
     },
     "soon": "Coming soon here: your orders, your VHF messages and your ports of call.",
     "logout": "Leave the port (sign out)"
+  },
+  "cale": {
+    "kicker": "The Slipway",
+    "title": "Moor your pontoon at Kaiyo",
+    "intro": "Do you run a tackle shop? Register it here. The Captain reviews every application before your pontoon opens.",
+    "onlyFrance": "For now, Kaiyo welcomes shops based in France. Spain and Italy are coming soon.",
+    "fields": {
+      "name": "Shop name",
+      "legalName": "Registered company name",
+      "siret": "SIRET number (14 digits)",
+      "address": "Address",
+      "postalCode": "Postcode",
+      "city": "City",
+      "phone": "Phone",
+      "contactEmail": "Shop contact email",
+      "description": "About the shop (optional)",
+      "logo": "Logo (PNG, JPG or WebP, 2 MB max, optional)",
+      "shipCountries": "Countries you ship to"
+    },
+    "submit": "Send my application",
+    "resubmit": "Correct and resend my application",
+    "status": {
+      "en_attente": {
+        "title": "Application under review ⏳",
+        "text": "The Captain is reviewing your application. Your pontoon will open as soon as it is approved."
+      },
+      "valide": {
+        "title": "Your pontoon is approved 🎉",
+        "text": "Welcome to the port! Coming soon here: your listings, your stock and your orders (My Pontoon)."
+      },
+      "refuse": {
+        "title": "Application declined",
+        "text": "The Captain's reason:"
+      },
+      "suspendu": {
+        "title": "Pontoon suspended",
+        "text": "Your pontoon is temporarily closed. The Captain's reason:"
+      }
+    },
+    "errors": {
+      "missing": "Please fill in all the required fields.",
+      "siret": "This SIRET number is not valid (check the 14 digits).",
+      "siretTaken": "This SIRET is already registered on Kaiyo.",
+      "postalCode": "The postcode must have 5 digits.",
+      "logo": "The logo must be a PNG, JPG or WebP image of 2 MB max.",
+      "countries": "Choose at least one shipping country.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "sent": "Application sent! The Captain will review it."
+  },
+  "countries": {
+    "FR": "France",
+    "ES": "Spain",
+    "IT": "Italy",
+    "BE": "Belgium",
+    "LU": "Luxembourg",
+    "PT": "Portugal",
+    "DE": "Germany",
+    "NL": "Netherlands"
+  },
+  "capitainerie": {
+    "kicker": "Harbour Office",
+    "title": "Shop applications",
+    "intro": "Approve or decline pontoons before they open.",
+    "tabs": {
+      "en_attente": "Pending",
+      "valide": "Approved",
+      "refuse": "Declined",
+      "suspendu": "Suspended"
+    },
+    "none": "No pontoon in this category.",
+    "submittedOn": "Applied on",
+    "siret": "SIRET",
+    "contact": "Contact",
+    "ships": "Ships to",
+    "note": "Captain's note",
+    "approve": "✅ Approve",
+    "refuse": "❌ Decline",
+    "suspend": "⏸️ Suspend",
+    "reactivate": "✅ Reactivate",
+    "notePlaceholder": "Reason (required to decline or suspend)",
+    "noteRequired": "Please give a reason to decline or suspend.",
+    "done": "Decision saved.",
+    "checkSiret": "Check in the business directory"
+  },
+  "pontoonCta": {
+    "open": "Run a shop? Open my pontoon",
+    "mine": "My pontoon (The Slipway)",
+    "capitainerie": "🧭 Open the Harbour Office"
   }
 }

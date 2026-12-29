@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { NewPasswordFields, PasswordInput } from "@/components/PasswordFields";
 import SiteHeader from "@/components/SiteHeader";
 import { hasLocale } from "@/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -59,20 +60,14 @@ export default async function ConnexionPage({ params, searchParams }: PageProps<
                 {dict.auth.email}
                 <input name="email" type="email" required autoComplete="email" className={inputClass} />
               </label>
-              <label className="block text-sm font-semibold">
-                {dict.auth.password}
-                <input
-                  name="password"
-                  type="password"
-                  required
-                  minLength={isSignup ? 10 : undefined}
-                  pattern={isSignup ? "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{10,}" : undefined}
-                  title={isSignup ? dict.auth.passwordHint : undefined}
-                  autoComplete={isSignup ? "new-password" : "current-password"}
-                  className={inputClass}
-                />
-                {isSignup && <span className="mt-1 block text-xs font-normal text-foam/60">{dict.auth.passwordHint}</span>}
-              </label>
+              {isSignup ? (
+                <NewPasswordFields ui={dict.auth.pwUi} newLabel={dict.auth.password} hint={dict.auth.passwordHint} />
+              ) : (
+                <label className="block text-sm font-semibold">
+                  {dict.auth.password}
+                  <PasswordInput ui={dict.auth.pwUi} name="password" required autoComplete="current-password" />
+                </label>
+              )}
               {!isSignup && (
                 <p className="-mt-2 text-right text-sm">
                   <Link href={`/${lang}/mot-de-passe-oublie`} className="text-lagoon hover:underline">

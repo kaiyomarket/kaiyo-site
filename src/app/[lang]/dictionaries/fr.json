@@ -90,6 +90,17 @@
       "currentWrong": "Le mot de passe actuel est incorrect.",
       "reauth": "Pour votre sécurité, reconnectez-vous puis réessayez.",
       "expired": "Ce lien n'est plus valide. Demandez-en un nouveau."
+    },
+    "pwUi": {
+      "show": "Afficher le mot de passe",
+      "hide": "Masquer le mot de passe",
+      "rules": {
+        "length": "10 caractères minimum",
+        "upper": "Une majuscule",
+        "lower": "Une minuscule",
+        "digit": "Un chiffre",
+        "match": "Les deux mots de passe sont identiques"
+      }
     }
   },
   "account": {

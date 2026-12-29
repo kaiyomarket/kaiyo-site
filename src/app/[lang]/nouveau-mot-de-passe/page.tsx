@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
-import AuthCard, { buttonClass, inputClass, Notice, strongPasswordProps } from "@/components/AuthCard";
+import AuthCard, { buttonClass, Notice } from "@/components/AuthCard";
+import { NewPasswordFields } from "@/components/PasswordFields";
 import SiteHeader from "@/components/SiteHeader";
 import { hasLocale } from "@/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -30,15 +31,12 @@ export default async function NouveauMotDePassePage({ params, searchParams }: Pa
         {errorCode && <Notice tone="error">{errors[errorCode] ?? errors.generic}</Notice>}
         <form action={setNewPassword} className="mt-6 space-y-4">
           <input type="hidden" name="lang" value={lang} />
-          <label className="block text-sm font-semibold">
-            {dict.auth.change.new}
-            <input name="password" type="password" title={dict.auth.passwordHint} className={inputClass} {...strongPasswordProps} />
-            <span className="mt-1 block text-xs font-normal text-foam/60">{dict.auth.passwordHint}</span>
-          </label>
-          <label className="block text-sm font-semibold">
-            {dict.auth.change.confirm}
-            <input name="confirm" type="password" className={inputClass} {...strongPasswordProps} />
-          </label>
+          <NewPasswordFields
+            ui={dict.auth.pwUi}
+            newLabel={dict.auth.change.new}
+            confirmLabel={dict.auth.change.confirm}
+            hint={dict.auth.passwordHint}
+          />
           <button type="submit" className={buttonClass}>
             {dict.auth.newPassword.button}
           </button>

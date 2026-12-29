@@ -90,6 +90,17 @@
       "currentWrong": "La contraseña actual es incorrecta.",
       "reauth": "Por tu seguridad, vuelve a iniciar sesión e inténtalo de nuevo.",
       "expired": "Este enlace ya no es válido. Solicita uno nuevo."
+    },
+    "pwUi": {
+      "show": "Mostrar la contraseña",
+      "hide": "Ocultar la contraseña",
+      "rules": {
+        "length": "Mínimo 10 caracteres",
+        "upper": "Una mayúscula",
+        "lower": "Una minúscula",
+        "digit": "Un número",
+        "match": "Las dos contraseñas coinciden"
+      }
     }
   },
   "account": {

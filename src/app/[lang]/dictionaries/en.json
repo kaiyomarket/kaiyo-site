@@ -90,6 +90,17 @@
       "currentWrong": "Your current password is incorrect.",
       "reauth": "For your security, please sign in again and retry.",
       "expired": "This link is no longer valid. Please request a new one."
+    },
+    "pwUi": {
+      "show": "Show password",
+      "hide": "Hide password",
+      "rules": {
+        "length": "At least 10 characters",
+        "upper": "One uppercase letter",
+        "lower": "One lowercase letter",
+        "digit": "One number",
+        "match": "Both passwords match"
+      }
     }
   },
   "account": {

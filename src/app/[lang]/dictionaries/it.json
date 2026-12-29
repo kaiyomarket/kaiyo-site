@@ -90,6 +90,17 @@
       "currentWrong": "La password attuale non è corretta.",
       "reauth": "Per la tua sicurezza, accedi di nuovo e riprova.",
       "expired": "Questo link non è più valido. Richiedine uno nuovo."
+    },
+    "pwUi": {
+      "show": "Mostra la password",
+      "hide": "Nascondi la password",
+      "rules": {
+        "length": "Minimo 10 caratteri",
+        "upper": "Una maiuscola",
+        "lower": "Una minuscola",
+        "digit": "Un numero",
+        "match": "Le due password coincidono"
+      }
     }
   },
   "account": {

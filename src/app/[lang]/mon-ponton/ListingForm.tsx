@@ -4,7 +4,7 @@ import { centsToInput } from "@/lib/listings";
 import { createClient } from "@/lib/supabase/server";
 import type { getDictionary } from "../dictionaries";
 import { saveListing } from "./actions";
-import VariantRows from "./VariantRows";
+import VariantGrid from "./VariantGrid";
 
 type Dict = Awaited<ReturnType<typeof getDictionary>>;
 export type ListingData = {
@@ -14,7 +14,9 @@ export type ListingData = {
   brand: string | null;
   description: string;
   sale_terms: string | null;
-  listing_variants: { id: string; label: string; price_cents: number; stock: number; weight_g: number; position: number }[];
+  option1_name: string;
+  option2_name: string | null;
+  listing_variants: { id: string; option1: string; option2: string | null; price_cents: number; stock: number; weight_g: number; position: number }[];
 };
 
 // Formulaire d'annonce (création et modification). Les catégories viennent de la base, avec leurs sous-catégories.
@@ -28,7 +30,7 @@ export default async function ListingForm({ lang, dict, listing }: { lang: Local
 
   const initialVariants = [...(listing?.listing_variants ?? [])]
     .sort((a, b) => a.position - b.position)
-    .map((v) => ({ key: v.id, id: v.id, label: v.label, price: centsToInput(v.price_cents), stock: String(v.stock), weight: String(v.weight_g) }));
+    .map((v) => ({ id: v.id, option1: v.option1, option2: v.option2, price: centsToInput(v.price_cents), stock: String(v.stock), weight: String(v.weight_g) }));
 
   return (
     <form action={saveListing} className="mt-6 space-y-5 rounded-2xl border border-white/10 bg-deep/70 p-5 sm:p-6">
@@ -77,9 +79,12 @@ export default async function ListingForm({ lang, dict, listing }: { lang: Local
       </label>
 
       <div>
-        <p className="text-sm font-semibold">{f.variants} *</p>
-        <p className="mb-3 mt-1 text-xs text-foam/70">{f.variantsHint}</p>
-        <VariantRows initial={initialVariants} ui={f} />
+        <p className="mb-2 text-sm font-semibold">{f.options} *</p>
+        <VariantGrid
+          initialNames={{ option1: listing?.option1_name ?? f.menu1Default, option2: listing?.option2_name ?? null }}
+          initial={initialVariants}
+          ui={f}
+        />
       </div>
 
       <label className="block text-sm font-semibold">

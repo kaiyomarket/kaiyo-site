@@ -252,11 +252,28 @@
       "addVariant": "+ Ajouter une variante",
       "removeVariant": "Supprimer cette variante",
       "create": "Enregistrer et ajouter les photos",
-      "save": "Enregistrer les modifications"
+      "save": "Enregistrer les modifications",
+      "options": "Modèles",
+      "optionsHint": "Écrivez les valeurs de chaque menu (tapez une valeur puis Entrée, ou collez « BK, BWO, XBG »). Le site crée toutes les combinaisons.",
+      "menuName": "Nom du menu",
+      "menu1Default": "Taille",
+      "menu2Default": "Coloris",
+      "values": "Valeurs",
+      "valuesPlaceholder": "Tapez une valeur puis Entrée",
+      "add": "Ajouter",
+      "addMenu2": "+ Ajouter un 2e menu (ex. Coloris)",
+      "removeMenu2": "Retirer le 2e menu",
+      "combos": "Combinaisons",
+      "combosHint": "Décochez celles qui n'existent pas. Remplissez tout d'un coup, puis ajustez ligne par ligne.",
+      "fillAll": "Remplir toutes les lignes cochées :",
+      "apply": "Appliquer",
+      "tooMany": "150 modèles maximum : retirez des valeurs.",
+      "noCombos": "Ajoutez au moins une valeur dans le 1er menu.",
+      "available": "Dispo"
     },
     "photos": {
       "title": "Photos",
-      "hint": "6 photos maximum. La première est la photo principale. Elles sont allégées automatiquement avant l'envoi. Reliez chaque photo à son modèle (ex. le coloris) : le client verra la bonne photo en choisissant le modèle.",
+      "hint": "Les photos sont allégées automatiquement avant l'envoi.",
       "add": "+ Ajouter des photos",
       "uploading": "Envoi en cours…",
       "remove": "Retirer",
@@ -265,7 +282,13 @@
       "full": "Vous avez atteint 6 photos.",
       "error": "L'envoi d'une photo a échoué. Réessayez avec une image JPG ou PNG.",
       "model": "Modèle montré",
-      "anyModel": "— Tous / général"
+      "anyModel": "— Tous / général",
+      "generalTitle": "Photos générales",
+      "generalHint": "6 maximum : nuancier, boîte, photo d'ambiance… La première est la photo principale.",
+      "valueTitle": "Une photo par",
+      "addOne": "+ Photo",
+      "replace": "Remplacer",
+      "valuesFirst": "Enregistrez d'abord vos modèles pour ajouter leurs photos."
     },
     "publish": {
       "title": "Visibilité",
@@ -295,10 +318,13 @@
       "stockValue": "Le stock doit être un nombre entier positif.",
       "photo": "Ajoutez au moins une photo avant la mise en ligne.",
       "variant": "Ajoutez au moins une variante avant la mise en ligne.",
-      "generic": "Une erreur est survenue. Réessayez."
+      "generic": "Une erreur est survenue. Réessayez.",
+      "tooMany": "Trop de modèles : 150 maximum par annonce."
     },
     "waitingOne": "client attend",
-    "waitingMany": "clients attendent"
+    "waitingMany": "clients attendent",
+    "moreBefore": "Voir les",
+    "moreAfter": "autres modèles"
   },
   "pontons": {
     "kicker": "Les Pontons",

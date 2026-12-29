@@ -2,7 +2,7 @@
 export const LISTING_STATUSES = ["brouillon", "en_ligne", "retiree"] as const;
 export type ListingStatus = (typeof LISTING_STATUSES)[number];
 export const PHOTO_MAX = 6;
-export const VARIANT_MAX = 50;
+export const VARIANT_MAX = 150;
 
 // « 9,90 » / « 9.90 » / « 9 » → 990 centimes. null si le format est faux.
 export function parsePriceCents(raw: string): number | null {
@@ -25,3 +25,6 @@ export const statusBadge: Record<ListingStatus, string> = {
   en_ligne: "bg-emerald-400/20 text-emerald-200",
   retiree: "bg-red-500/20 text-red-200",
 };
+
+// Nom affiché d'un modèle : « 3.0 – BK », ou « 3.0 » s'il n'y a qu'un menu.
+export const variantLabel = (option1: string, option2: string | null) => (option2 ? `${option1} – ${option2}` : option1);

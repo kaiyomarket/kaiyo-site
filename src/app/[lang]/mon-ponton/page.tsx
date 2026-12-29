@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Notice } from "@/components/AuthCard";
 import SiteHeader from "@/components/SiteHeader";
 import { hasLocale } from "@/i18n";
+import { mainPhoto } from "@/lib/catalog";
 import { formatPrice, type ListingStatus, statusBadge } from "@/lib/listings";
 import { publicStorageUrl } from "@/lib/storage";
 import { createClient } from "@/lib/supabase/server";
@@ -31,7 +32,7 @@ export default async function MonPontonPage({ params, searchParams }: PageProps<
 
   const { data: listings } = await supabase
     .from("listings")
-    .select("id, title, status, updated_at, listing_variants(id, label, price_cents, stock, position), listing_photos(path, position)")
+    .select("id, title, status, updated_at, listing_variants(id, label, price_cents, stock, position), listing_photos(path, position, option_value)")
     .eq("shop_id", shop.id)
     .order("updated_at", { ascending: false });
 
@@ -79,7 +80,7 @@ export default async function MonPontonPage({ params, searchParams }: PageProps<
           )}
 
           {(listings ?? []).map((l) => {
-            const photo = [...l.listing_photos].sort((a, b) => a.position - b.position)[0];
+            const photo = mainPhoto(l.listing_photos);
             const variants = [...l.listing_variants].sort((a, b) => a.position - b.position);
             const status = l.status as ListingStatus;
             return (
@@ -105,8 +106,8 @@ export default async function MonPontonPage({ params, searchParams }: PageProps<
                   </div>
                 </div>
 
-                <ul className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10">
-                  {variants.map((v) => (
+                {(() => {
+                  const row = (v: (typeof variants)[number]) => (
                     <li key={v.id} id={`v-${v.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 text-sm">
                       <span className="min-w-0 flex-1 font-semibold">{v.label}</span>
                       <span className="text-foam/80">{formatPrice(v.price_cents, lang)}</span>
@@ -157,8 +158,21 @@ export default async function MonPontonPage({ params, searchParams }: PageProps<
                         </span>
                       )}
                     </li>
-                  ))}
-                </ul>
+                  );
+                  return (
+                    <>
+                      <ul className="mt-4 divide-y divide-white/10 rounded-xl border border-white/10">{variants.slice(0, 8).map(row)}</ul>
+                      {variants.length > 8 && (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer text-sm text-lagoon hover:underline">
+                            {t.moreBefore} {variants.length - 8} {t.moreAfter}
+                          </summary>
+                          <ul className="mt-2 divide-y divide-white/10 rounded-xl border border-white/10">{variants.slice(8).map(row)}</ul>
+                        </details>
+                      )}
+                    </>
+                  );
+                })()}
               </article>
             );
           })}

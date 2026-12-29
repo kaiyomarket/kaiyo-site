@@ -23,7 +23,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
   const supabase = await createClient();
   const { data: listing } = await supabase
     .from("listings")
-    .select("id, shop_id, category, title, brand, description, sale_terms, status, listing_variants(id, label, price_cents, stock, position), listing_photos(path, position, variant_id)")
+    .select("id, shop_id, category, title, brand, description, sale_terms, status, option1_name, option2_name, listing_variants(id, label, option1, option2, price_cents, stock, position), listing_photos(path, position, option_value)")
     .eq("id", id)
     .eq("status", "en_ligne")
     .maybeSingle();
@@ -40,7 +40,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
   const variants = [...listing.listing_variants].sort((a, b) => a.position - b.position);
   const photos = [...listing.listing_photos]
     .sort((a, b) => a.position - b.position)
-    .map((p) => ({ url: publicStorageUrl("photos", p.path), variantId: p.variant_id as string | null }));
+    .map((p) => ({ url: publicStorageUrl("photos", p.path), value: p.option_value as string | null }));
 
   // Alertes déjà posées par ce client (et pas encore « de retour »).
   let alerted: string[] = [];
@@ -81,7 +81,15 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
           photos={photos}
           alt={listing.title}
           initialId={typeof query.v === "string" ? query.v : undefined}
-          picker={{ lang, listingId: listing.id, variants, alerted, loggedIn: Boolean(userId), ui: t, toggleAlert }}
+          lang={lang}
+          listingId={listing.id}
+          option1Name={listing.option1_name}
+          option2Name={listing.option2_name}
+          variants={variants}
+          alerted={alerted}
+          loggedIn={Boolean(userId)}
+          ui={t}
+          toggleAlert={toggleAlert}
           top={
             <>
               {listing.brand && <p className="text-sm font-semibold uppercase tracking-widest text-foam/70">{listing.brand}</p>}

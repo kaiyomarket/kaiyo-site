@@ -29,7 +29,7 @@ export default async function AnnoncePage({ params, searchParams }: PageProps<"/
 
   const { data: listing } = await supabase
     .from("listings")
-    .select("id, category, title, brand, description, sale_terms, status, listing_variants(id, label, price_cents, stock, weight_g, position), listing_photos(id, path, position, variant_id)")
+    .select("id, category, title, brand, description, sale_terms, status, option1_name, option2_name, listing_variants(id, label, option1, option2, price_cents, stock, weight_g, position), listing_photos(id, path, position, option_value)")
     .eq("id", id)
     .eq("shop_id", shop.id)
     .maybeSingle();
@@ -79,12 +79,20 @@ export default async function AnnoncePage({ params, searchParams }: PageProps<"/
         {/* Photos */}
         <section id="photos" className="mt-6 scroll-mt-6 rounded-2xl border border-white/10 bg-deep/70 p-5 sm:p-6">
           <h2 className="text-lg font-bold">📷 {t.photos.title}</h2>
-          <p className="mb-4 mt-1 text-sm text-foam/80">{t.photos.hint}</p>
+          <p className="mb-4 mt-1 text-xs text-foam/70">{t.photos.hint}</p>
           <PhotoManager
             listingId={listing.id}
             userId={auth.user.id}
             photos={listing.listing_photos}
-            variants={[...listing.listing_variants].sort((a, b) => a.position - b.position).map((v) => ({ id: v.id, label: v.label }))}
+            visualName={listing.option2_name ?? listing.option1_name}
+            visualValues={[
+              ...new Set(
+                [...listing.listing_variants]
+                  .sort((a, b) => a.position - b.position)
+                  .map((v) => (listing.option2_name ? v.option2 : v.option1))
+                  .filter((v): v is string => Boolean(v)),
+              ),
+            ]}
             ui={t.photos}
           />
         </section>

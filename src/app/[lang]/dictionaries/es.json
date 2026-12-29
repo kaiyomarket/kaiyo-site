@@ -252,11 +252,28 @@
       "addVariant": "+ Añadir una variante",
       "removeVariant": "Eliminar esta variante",
       "create": "Guardar y añadir las fotos",
-      "save": "Guardar los cambios"
+      "save": "Guardar los cambios",
+      "options": "Modelos",
+      "optionsHint": "Escribe los valores de cada menú (escribe un valor y pulsa Intro, o pega «BK, BWO, XBG»). La web crea todas las combinaciones.",
+      "menuName": "Nombre del menú",
+      "menu1Default": "Talla",
+      "menu2Default": "Color",
+      "values": "Valores",
+      "valuesPlaceholder": "Escribe un valor y pulsa Intro",
+      "add": "Añadir",
+      "addMenu2": "+ Añadir un 2.º menú (p. ej. Color)",
+      "removeMenu2": "Quitar el 2.º menú",
+      "combos": "Combinaciones",
+      "combosHint": "Desmarca las que no existen. Rellénalo todo de una vez y luego ajusta línea a línea.",
+      "fillAll": "Rellenar todas las líneas marcadas:",
+      "apply": "Aplicar",
+      "tooMany": "150 modelos como máximo: quita valores.",
+      "noCombos": "Añade al menos un valor en el 1.er menú.",
+      "available": "Disp."
     },
     "photos": {
       "title": "Fotos",
-      "hint": "6 fotos como máximo. La primera es la foto principal. Se aligeran automáticamente antes del envío. Vincula cada foto a su modelo (p. ej. el color): el cliente verá la foto correcta al elegir el modelo.",
+      "hint": "Las fotos se aligeran automáticamente antes del envío.",
       "add": "+ Añadir fotos",
       "uploading": "Enviando…",
       "remove": "Quitar",
@@ -265,7 +282,13 @@
       "full": "Has llegado a 6 fotos.",
       "error": "El envío de una foto ha fallado. Inténtalo con una imagen JPG o PNG.",
       "model": "Modelo mostrado",
-      "anyModel": "— Todos / general"
+      "anyModel": "— Todos / general",
+      "generalTitle": "Fotos generales",
+      "generalHint": "6 como máximo: carta de colores, caja, foto de ambiente… La primera es la foto principal.",
+      "valueTitle": "Una foto por",
+      "addOne": "+ Foto",
+      "replace": "Sustituir",
+      "valuesFirst": "Guarda primero tus modelos para añadir sus fotos."
     },
     "publish": {
       "title": "Visibilidad",
@@ -295,10 +318,13 @@
       "stockValue": "El stock debe ser un número entero positivo.",
       "photo": "Añade al menos una foto antes de publicar.",
       "variant": "Añade al menos una variante antes de publicar.",
-      "generic": "Ha ocurrido un error. Inténtalo de nuevo."
+      "generic": "Ha ocurrido un error. Inténtalo de nuevo.",
+      "tooMany": "Demasiados modelos: 150 como máximo por anuncio."
     },
     "waitingOne": "cliente espera",
-    "waitingMany": "clientes esperan"
+    "waitingMany": "clientes esperan",
+    "moreBefore": "Ver los",
+    "moreAfter": "otros modelos"
   },
   "pontons": {
     "kicker": "Los Pantalanes",

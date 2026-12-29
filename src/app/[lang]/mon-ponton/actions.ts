@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { hasLocale } from "@/i18n";
-import { LISTING_STATUSES, parsePriceCents, type ListingStatus, VARIANT_MAX } from "@/lib/listings";
+import { LISTING_STATUSES, parsePriceCents, type ListingStatus, VARIANT_MAX, variantLabel } from "@/lib/listings";
 import { createClient } from "@/lib/supabase/server";
 
 const text = (formData: FormData, key: string, max: number) => String(formData.get(key) ?? "").trim().slice(0, max);
@@ -27,27 +27,42 @@ async function requireValidShop(lang: string) {
   return { supabase, shopId: shop.id as string };
 }
 
-type VariantInput = { id: string | null; label: string; price_cents: number; stock: number; weight_g: number; position: number };
+type VariantInput = {
+  id: string | null;
+  option1: string;
+  option2: string | null;
+  label: string;
+  price_cents: number;
+  stock: number;
+  weight_g: number;
+  position: number;
+};
 
-// Lit les lignes de variantes du formulaire (champs répétés, dans l'ordre).
+// Lit les lignes cochées du tableau des combinaisons (champs répétés, dans l'ordre).
 function readVariants(formData: FormData): VariantInput[] | string {
   const ids = formData.getAll("variant_id").map(String);
-  const labels = formData.getAll("variant_label").map(String);
+  const opt1 = formData.getAll("variant_opt1").map(String);
+  const opt2 = formData.getAll("variant_opt2").map(String);
   const prices = formData.getAll("variant_price").map(String);
   const stocks = formData.getAll("variant_stock").map(String);
   const weights = formData.getAll("variant_weight").map(String);
+  if (opt1.length > VARIANT_MAX) return "tooMany";
   const rows: VariantInput[] = [];
-  for (let i = 0; i < Math.min(labels.length, VARIANT_MAX); i++) {
-    const label = labels[i].trim().slice(0, 80);
-    if (!label && !prices[i]?.trim()) continue; // ligne vide : ignorée
-    if (!label) return "missing";
+  const seen = new Set<string>();
+  for (let i = 0; i < opt1.length; i++) {
+    const option1 = opt1[i].trim().slice(0, 40);
+    const option2 = (opt2[i] ?? "").trim().slice(0, 40) || null;
+    if (!option1) return "missing";
+    const key = `${option1}\u0000${option2 ?? ""}`;
+    if (seen.has(key)) continue; // combinaison en double : ignorée
+    seen.add(key);
     const price_cents = parsePriceCents(prices[i] ?? "");
     if (price_cents === null) return "price";
     const stock = wholeNumber(stocks[i] ?? "", 0, 100000);
     if (stock === null) return "stockValue";
     const weight_g = wholeNumber(weights[i] ?? "", 1, 70000);
     if (weight_g === null) return "weight";
-    rows.push({ id: isUuid(ids[i] ?? "") ? ids[i] : null, label, price_cents, stock, weight_g, position: i });
+    rows.push({ id: isUuid(ids[i] ?? "") ? ids[i] : null, option1, option2, label: variantLabel(option1, option2), price_cents, stock, weight_g, position: rows.length });
   }
   return rows.length ? rows : "missing";
 }
@@ -66,10 +81,14 @@ export async function saveListing(formData: FormData) {
     brand: text(formData, "brand", 60) || null,
     description: text(formData, "description", 5000),
     sale_terms: text(formData, "sale_terms", 1000) || null,
+    option1_name: text(formData, "option1_name", 30) || "Modèle",
+    option2_name: text(formData, "option2_name", 30) || null,
   };
   if (fields.title.length < 3 || !fields.category) redirect(`${back}?erreur=missing`);
   const variants = readVariants(formData);
   if (typeof variants === "string") redirect(`${back}?erreur=${variants}`);
+  // Pas de 2e menu utilisé → pas de nom de 2e menu.
+  if (!variants.some((v) => v.option2)) fields.option2_name = null;
 
   let id = listingId;
   if (editing) {
@@ -87,11 +106,20 @@ export async function saveListing(formData: FormData) {
   const removed = (existing ?? []).map((v) => v.id).filter((vid) => !kept.has(vid));
   if (removed.length) await supabase.from("listing_variants").delete().in("id", removed);
   for (const v of variants) {
-    const row = { label: v.label, price_cents: v.price_cents, stock: v.stock, weight_g: v.weight_g, position: v.position };
+    const row = { label: v.label, option1: v.option1, option2: v.option2, price_cents: v.price_cents, stock: v.stock, weight_g: v.weight_g, position: v.position };
     const { error } = v.id
       ? await supabase.from("listing_variants").update(row).eq("id", v.id).eq("listing_id", id)
       : await supabase.from("listing_variants").insert({ ...row, listing_id: id });
     if (error) redirect(`/${lang}/mon-ponton/annonce/${id}?erreur=generic`);
+  }
+
+  // Photos de coloris (ou de modèles) qui n'existent plus : on les retire, du stockage aussi.
+  const visual = new Set(variants.map((v) => (fields.option2_name ? v.option2 : v.option1)).filter(Boolean));
+  const { data: photos } = await supabase.from("listing_photos").select("id, path, option_value").eq("listing_id", id).not("option_value", "is", null);
+  const orphans = (photos ?? []).filter((p) => !visual.has(p.option_value));
+  if (orphans.length) {
+    await supabase.from("listing_photos").delete().in("id", orphans.map((p) => p.id));
+    await supabase.storage.from("photos").remove(orphans.map((p) => p.path));
   }
 
   redirect(`/${lang}/mon-ponton/annonce/${id}?ok=${editing ? "enregistre" : "cree"}${editing ? "" : "#photos"}`);

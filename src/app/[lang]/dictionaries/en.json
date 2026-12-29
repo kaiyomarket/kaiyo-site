@@ -252,11 +252,28 @@
       "addVariant": "+ Add a variant",
       "removeVariant": "Remove this variant",
       "create": "Save and add photos",
-      "save": "Save changes"
+      "save": "Save changes",
+      "options": "Models",
+      "optionsHint": "Write the values of each menu (type a value then Enter, or paste “BK, BWO, XBG”). The site creates every combination.",
+      "menuName": "Menu name",
+      "menu1Default": "Size",
+      "menu2Default": "Colour",
+      "values": "Values",
+      "valuesPlaceholder": "Type a value then Enter",
+      "add": "Add",
+      "addMenu2": "+ Add a 2nd menu (e.g. Colour)",
+      "removeMenu2": "Remove the 2nd menu",
+      "combos": "Combinations",
+      "combosHint": "Untick the ones that don't exist. Fill everything at once, then adjust line by line.",
+      "fillAll": "Fill all ticked lines:",
+      "apply": "Apply",
+      "tooMany": "150 models maximum: remove some values.",
+      "noCombos": "Add at least one value in the 1st menu.",
+      "available": "Avail."
     },
     "photos": {
       "title": "Photos",
-      "hint": "6 photos maximum. The first one is the main photo. They are made lighter automatically before upload. Link each photo to its model (e.g. the colour): customers will see the right photo when they pick the model.",
+      "hint": "Photos are made lighter automatically before upload.",
       "add": "+ Add photos",
       "uploading": "Uploading…",
       "remove": "Remove",
@@ -265,7 +282,13 @@
       "full": "You have reached 6 photos.",
       "error": "A photo upload failed. Try again with a JPG or PNG image.",
       "model": "Model shown",
-      "anyModel": "— All / general"
+      "anyModel": "— All / general",
+      "generalTitle": "General photos",
+      "generalHint": "6 maximum: colour chart, box, lifestyle photo… The first one is the main photo.",
+      "valueTitle": "One photo per",
+      "addOne": "+ Photo",
+      "replace": "Replace",
+      "valuesFirst": "Save your models first to add their photos."
     },
     "publish": {
       "title": "Visibility",
@@ -295,10 +318,13 @@
       "stockValue": "Stock must be a positive whole number.",
       "photo": "Add at least one photo before putting it online.",
       "variant": "Add at least one variant before putting it online.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "tooMany": "Too many models: 150 maximum per listing."
     },
     "waitingOne": "customer waiting",
-    "waitingMany": "customers waiting"
+    "waitingMany": "customers waiting",
+    "moreBefore": "See the",
+    "moreAfter": "other models"
   },
   "pontons": {
     "kicker": "The Pontoons",

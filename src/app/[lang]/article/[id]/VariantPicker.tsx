@@ -3,16 +3,14 @@
 import Link from "next/link";
 import { formatPrice } from "@/lib/listings";
 
-type Variant = { id: string; label: string; price_cents: number; stock: number };
-type Ui = { choose: string; inStock: string; onlyLeft: string; soldOut: string; notify: string; notifyLogin: string; notified: string; cancelNotify: string; cartSoon: string };
+export type Variant = { id: string; option1: string; option2: string | null; price_cents: number; stock: number };
+export type BuyUi = { inStock: string; onlyLeft: string; soldOut: string; notify: string; notifyLogin: string; notified: string; cancelNotify: string; cartSoon: string };
 
-// Choix du modèle (contrôlé par la fiche produit) : prix et stock du modèle choisi ; « Me prévenir » s'il est épuisé.
+// Prix, stock et action (panier, ou « Me prévenir » si épuisé) du modèle choisi.
 export default function VariantPicker({
   lang,
   listingId,
-  variants,
-  selected,
-  onSelect,
+  variant: v,
   alerted,
   loggedIn,
   ui,
@@ -20,43 +18,16 @@ export default function VariantPicker({
 }: {
   lang: string;
   listingId: string;
-  variants: Variant[];
-  selected: string;
-  onSelect: (id: string) => void;
+  variant: Variant;
   alerted: string[];
   loggedIn: boolean;
-  ui: Ui;
+  ui: BuyUi;
   toggleAlert: (formData: FormData) => Promise<void>;
 }) {
-  const v = variants.find((x) => x.id === selected) ?? variants[0];
   const hasAlert = alerted.includes(v.id);
-
   return (
     <div>
-      <p className="text-3xl font-extrabold text-sand">{formatPrice(v.price_cents, lang)}</p>
-
-      {variants.length > 1 && (
-        <fieldset className="mt-5">
-          <legend className="text-sm font-semibold">{ui.choose}</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {variants.map((x) => (
-              <button
-                key={x.id}
-                type="button"
-                onClick={() => onSelect(x.id)}
-                aria-pressed={x.id === selected}
-                className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
-                  x.id === selected ? "border-sand bg-sand/15" : "border-white/15 hover:bg-white/10"
-                } ${x.stock === 0 ? "text-foam/50 line-through decoration-red-400/70" : ""}`}
-              >
-                {x.label}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      <p className={`mt-4 text-sm font-semibold ${v.stock === 0 ? "text-red-300" : "text-emerald-300"}`}>
+      <p className={`text-sm font-semibold ${v.stock === 0 ? "text-red-300" : "text-emerald-300"}`}>
         {v.stock === 0 ? `⛔ ${ui.soldOut}` : v.stock <= 3 ? `⚡ ${ui.onlyLeft} ${v.stock}` : `✓ ${ui.inStock}`}
       </p>
 
@@ -89,6 +60,7 @@ export default function VariantPicker({
           {ui.cartSoon}
         </button>
       )}
+      <span className="sr-only">{formatPrice(v.price_cents, lang)}</span>
     </div>
   );
 }

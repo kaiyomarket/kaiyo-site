@@ -17,10 +17,10 @@ type Row = {
   title: string;
   shop_id: string;
   listing_variants: { price_cents: number; stock: number }[];
-  listing_photos: { path: string; position: number }[];
+  listing_photos: { path: string; position: number; option_value: string | null }[];
 };
 
-export const CARD_SELECT = "id, title, shop_id, listing_variants(price_cents, stock), listing_photos(path, position)";
+export const CARD_SELECT = "id, title, shop_id, listing_variants(price_cents, stock), listing_photos(path, position, option_value)";
 
 // Transforme les annonces en cartes, avec le nom et la ville du magasin (vitrine publique).
 export async function toCards(supabase: SupabaseClient, rows: Row[]): Promise<CardData[]> {
@@ -33,7 +33,7 @@ export async function toCards(supabase: SupabaseClient, rows: Row[]): Promise<Ca
     .filter((r) => r.listing_variants.length > 0 && byId.has(r.shop_id))
     .map((r) => {
       const prices = r.listing_variants.map((v) => v.price_cents);
-      const photo = [...r.listing_photos].sort((a, b) => a.position - b.position)[0];
+      const photo = mainPhoto(r.listing_photos);
       const shop = byId.get(r.shop_id)!;
       return {
         id: r.id,
@@ -51,3 +51,8 @@ export async function toCards(supabase: SupabaseClient, rows: Row[]): Promise<Ca
 // Nettoie une recherche pour la passer sans risque au filtre de la base.
 export const cleanQuery = (raw: unknown) =>
   typeof raw === "string" ? raw.replace(/[^\p{L}\p{N}\s.'-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60) : "";
+
+// Photo principale : la 1re photo générale, sinon la 1re photo de coloris.
+export function mainPhoto<T extends { position: number; option_value: string | null }>(photos: T[]): T | undefined {
+  return [...photos].sort((a, b) => Number(!!a.option_value) - Number(!!b.option_value) || a.position - b.position)[0];
+}

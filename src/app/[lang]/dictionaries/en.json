@@ -206,7 +206,8 @@
     "open": "Run a shop? Open my pontoon",
     "mine": "My pontoon (The Slipway)",
     "capitainerie": "🧭 Open the Harbour Office",
-    "manage": "Manage My Pontoon"
+    "manage": "Manage My Pontoon",
+    "visit": "🌊 Visit the pontoons"
   },
   "ponton": {
     "kicker": "My Pontoon",
@@ -293,6 +294,49 @@
       "photo": "Add at least one photo before putting it online.",
       "variant": "Add at least one variant before putting it online.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "waitingOne": "customer waiting",
+    "waitingMany": "customers waiting"
+  },
+  "pontons": {
+    "kicker": "The Pontoons",
+    "title": "Gear from real fishing shops",
+    "intro": "Every item is sold and shipped by a real fishing shop.",
+    "searchPlaceholder": "Squid jig, braid, reel…",
+    "search": "Search",
+    "all": "All",
+    "shopsTitle": "The shops in the port",
+    "resultsOne": "item",
+    "resultsMany": "items",
+    "none": "No items match. Try another word or another category.",
+    "from": "from",
+    "soldOut": "Sold out",
+    "soldBy": "Sold by",
+    "prev": "← Previous",
+    "next": "Next →",
+    "shipsTo": "Ships to",
+    "allPontoons": "← All pontoons",
+    "shopListings": "Items from this pontoon",
+    "brand": "Brand",
+    "choose": "Choose your model",
+    "inStock": "In stock",
+    "onlyLeft": "Only",
+    "notify": "🔔 Notify me when it's back",
+    "notifyLogin": "Log in to be notified when it's back",
+    "notified": "✅ Alert saved: we'll let you know as soon as it's back.",
+    "cancelNotify": "Cancel my alert",
+    "cartSoon": "🛒 The cart is coming soon to Kaiyo",
+    "description": "Description",
+    "saleTerms": "Terms of sale",
+    "shippedBy": "Shipped by",
+    "alertDone": "Alert saved.",
+    "alertRemoved": "Alert cancelled."
+  },
+  "alerts": {
+    "title": "🔔 My alerts",
+    "waiting": "Waiting for restock",
+    "back": "Back in stock!",
+    "see": "See the item",
+    "remove": "Remove"
   }
 }

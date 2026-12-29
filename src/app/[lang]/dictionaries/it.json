@@ -206,7 +206,8 @@
     "open": "Hai un negozio? Apri il mio pontile",
     "mine": "Il mio pontile (Lo Scalo)",
     "capitainerie": "🧭 Apri la Capitaneria",
-    "manage": "Gestisci il mio Pontile"
+    "manage": "Gestisci il mio Pontile",
+    "visit": "🌊 Visita i pontili"
   },
   "ponton": {
     "kicker": "Il mio Pontile",
@@ -293,6 +294,49 @@
       "photo": "Aggiungi almeno una foto prima di metterlo online.",
       "variant": "Aggiungi almeno una variante prima di metterlo online.",
       "generic": "Si è verificato un errore. Riprova."
-    }
+    },
+    "waitingOne": "cliente aspetta",
+    "waitingMany": "clienti aspettano"
+  },
+  "pontons": {
+    "kicker": "I Pontili",
+    "title": "L'attrezzatura dei negozi di pesca",
+    "intro": "Ogni articolo è venduto e spedito da un vero negozio di pesca.",
+    "searchPlaceholder": "Totanara, trecciato, mulinello…",
+    "search": "Cerca",
+    "all": "Tutto",
+    "shopsTitle": "I negozi del porto",
+    "resultsOne": "articolo",
+    "resultsMany": "articoli",
+    "none": "Nessun articolo corrisponde. Prova un'altra parola o un'altra categoria.",
+    "from": "da",
+    "soldOut": "Esaurito",
+    "soldBy": "Venduto da",
+    "prev": "← Precedente",
+    "next": "Successivo →",
+    "shipsTo": "Spedisce in",
+    "allPontoons": "← Tutti i pontili",
+    "shopListings": "Gli articoli di questo pontile",
+    "brand": "Marca",
+    "choose": "Scegli il tuo modello",
+    "inStock": "Disponibile",
+    "onlyLeft": "Ne restano solo",
+    "notify": "🔔 Avvisami quando torna",
+    "notifyLogin": "Accedi per essere avvisato quando torna",
+    "notified": "✅ Avviso registrato: ti avviseremo appena torna.",
+    "cancelNotify": "Annulla il mio avviso",
+    "cartSoon": "🛒 Il carrello arriva presto su Kaiyo",
+    "description": "Descrizione",
+    "saleTerms": "Condizioni di vendita",
+    "shippedBy": "Spedito da",
+    "alertDone": "Avviso registrato.",
+    "alertRemoved": "Avviso annullato."
+  },
+  "alerts": {
+    "title": "🔔 I miei avvisi",
+    "waiting": "In attesa del ritorno",
+    "back": "Di nuovo disponibile!",
+    "see": "Vedi l'articolo",
+    "remove": "Rimuovi"
   }
 }

@@ -206,7 +206,8 @@
     "open": "Vous êtes un magasin ? Ouvrir mon ponton",
     "mine": "Mon ponton (La Cale)",
     "capitainerie": "🧭 Ouvrir la Capitainerie",
-    "manage": "Gérer Mon Ponton"
+    "manage": "Gérer Mon Ponton",
+    "visit": "🌊 Visiter les pontons"
   },
   "ponton": {
     "kicker": "Mon Ponton",
@@ -293,6 +294,49 @@
       "photo": "Ajoutez au moins une photo avant la mise en ligne.",
       "variant": "Ajoutez au moins une variante avant la mise en ligne.",
       "generic": "Une erreur est survenue. Réessayez."
-    }
+    },
+    "waitingOne": "client attend",
+    "waitingMany": "clients attendent"
+  },
+  "pontons": {
+    "kicker": "Les Pontons",
+    "title": "Le matériel des magasins de pêche",
+    "intro": "Chaque article est vendu et expédié par un vrai magasin de pêche.",
+    "searchPlaceholder": "Turlutte, tresse, moulinet…",
+    "search": "Chercher",
+    "all": "Tout",
+    "shopsTitle": "Les magasins du port",
+    "resultsOne": "article",
+    "resultsMany": "articles",
+    "none": "Aucun article ne correspond. Essayez un autre mot ou une autre catégorie.",
+    "from": "à partir de",
+    "soldOut": "Épuisé",
+    "soldBy": "Vendu par",
+    "prev": "← Précédent",
+    "next": "Suivant →",
+    "shipsTo": "Livre vers",
+    "allPontoons": "← Tous les pontons",
+    "shopListings": "Les articles de ce ponton",
+    "brand": "Marque",
+    "choose": "Choisissez votre modèle",
+    "inStock": "En stock",
+    "onlyLeft": "Plus que",
+    "notify": "🔔 Me prévenir du retour en stock",
+    "notifyLogin": "Connectez-vous pour être prévenu du retour en stock",
+    "notified": "✅ Alerte enregistrée : vous serez prévenu dès son retour.",
+    "cancelNotify": "Annuler mon alerte",
+    "cartSoon": "🛒 Le panier arrive bientôt sur Kaiyo",
+    "description": "Description",
+    "saleTerms": "Conditions de vente",
+    "shippedBy": "Expédié par",
+    "alertDone": "Alerte enregistrée.",
+    "alertRemoved": "Alerte annulée."
+  },
+  "alerts": {
+    "title": "🔔 Mes alertes",
+    "waiting": "En attente du retour",
+    "back": "De retour en stock !",
+    "see": "Voir l'article",
+    "remove": "Retirer"
   }
 }

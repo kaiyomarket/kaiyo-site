@@ -35,6 +35,14 @@ export default async function MonPontonPage({ params, searchParams }: PageProps<
     .eq("shop_id", shop.id)
     .order("updated_at", { ascending: false });
 
+  // Clients qui attendent le retour d'une variante épuisée (alertes « Me prévenir »).
+  const variantIds = (listings ?? []).flatMap((l) => l.listing_variants.map((v) => v.id));
+  const { data: waitingRows } = variantIds.length
+    ? await supabase.from("stock_alerts").select("variant_id").in("variant_id", variantIds).is("back_in_stock_at", null)
+    : { data: [] as { variant_id: string }[] };
+  const waiting = new Map<string, number>();
+  for (const w of waitingRows ?? []) waiting.set(w.variant_id, (waiting.get(w.variant_id) ?? 0) + 1);
+
   const ok = typeof query.ok === "string" ? (t.ok as Record<string, string>)[query.ok] : undefined;
   const err = typeof query.erreur === "string" ? (t.errors as Record<string, string>)[query.erreur] ?? t.errors.generic : undefined;
 
@@ -105,6 +113,11 @@ export default async function MonPontonPage({ params, searchParams }: PageProps<
                       <span className={v.stock === 0 ? "font-bold text-red-300" : "font-semibold"}>
                         {v.stock === 0 ? `⛔ ${t.soldOut}` : `${t.stock} : ${v.stock}`}
                       </span>
+                      {(waiting.get(v.id) ?? 0) > 0 && (
+                        <span className="rounded-full bg-sand/15 px-2.5 py-0.5 text-xs font-bold text-sand">
+                          🔔 {waiting.get(v.id)} {waiting.get(v.id) === 1 ? t.waitingOne : t.waitingMany}
+                        </span>
+                      )}
                       {canEdit && (
                         <span className="flex flex-wrap items-center gap-1.5">
                           {v.stock > 0 && (

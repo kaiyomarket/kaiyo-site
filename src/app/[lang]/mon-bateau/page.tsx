@@ -33,6 +33,15 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
 
   // Ponton éventuel de cet utilisateur (lisible seulement par lui et le Capitaine).
   const { data: shop } = await supabase.from("shops").select("name, status").eq("owner_id", auth.user.id).maybeSingle();
+
+  // Mes alertes « Me prévenir » (avec le nom de l'article et du modèle).
+  const { data: alertRows } = await supabase
+    .from("stock_alerts")
+    .select("id, variant_id, back_in_stock_at, listing_variants(label, listing_id, listings(title))")
+    .eq("user_id", auth.user.id)
+    .order("created_at", { ascending: false });
+  type AlertRow = { id: string; variant_id: string; back_in_stock_at: string | null; listing_variants: { label: string; listing_id: string; listings: { title: string } | null } | null };
+  const alerts = ((alertRows ?? []) as unknown as AlertRow[]).filter((a) => a.listing_variants?.listings);
   const shopStatus = shop ? (dict.cale.status as Record<string, { title: string }>)[shop.status]?.title : undefined;
 
   const roles = dict.account.roles as Record<string, string>;
@@ -70,6 +79,9 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
         </dl>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href={`/${lang}/pontons`} className="rounded-full border border-lagoon/60 px-6 py-3 text-center font-bold text-lagoon transition hover:bg-lagoon hover:text-abyss">
+            {dict.pontoonCta.visit}
+          </Link>
           {profile?.role === "capitaine" && (
             <Link href={`/${lang}/capitainerie`} className="rounded-full bg-sand px-6 py-3 text-center font-bold text-deep transition hover:bg-white">
               {dict.pontoonCta.capitainerie}
@@ -93,6 +105,28 @@ export default async function MonBateauPage({ params, searchParams }: PageProps<
             )
           )}
         </div>
+
+        {alerts.length > 0 && (
+          <section className="mt-6 rounded-2xl border border-white/10 bg-deep/70 p-5">
+            <h2 className="text-lg font-bold">{dict.alerts.title}</h2>
+            <ul className="mt-3 divide-y divide-white/10">
+              {alerts.map((a) => (
+                <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-sm">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{a.listing_variants!.listings!.title}</span>
+                    <span className="text-foam/70">{a.listing_variants!.label}</span>
+                  </span>
+                  <span className={a.back_in_stock_at ? "font-bold text-emerald-300" : "text-foam/70"}>
+                    {a.back_in_stock_at ? `🎉 ${dict.alerts.back}` : `⏳ ${dict.alerts.waiting}`}
+                  </span>
+                  <Link href={`/${lang}/article/${a.listing_variants!.listing_id}?v=${a.variant_id}`} className="text-lagoon hover:underline">
+                    {dict.alerts.see}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <p className="mt-6 rounded-2xl bg-lagoon/10 px-5 py-4 text-foam/85">🧭 {dict.account.soon}</p>
 

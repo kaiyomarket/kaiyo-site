@@ -206,7 +206,8 @@
     "open": "¿Tienes una tienda? Abrir mi pantalán",
     "mine": "Mi pantalán (La Grada)",
     "capitainerie": "🧭 Abrir la Capitanía",
-    "manage": "Gestionar Mi Pantalán"
+    "manage": "Gestionar Mi Pantalán",
+    "visit": "🌊 Visitar los pantalanes"
   },
   "ponton": {
     "kicker": "Mi Pantalán",
@@ -293,6 +294,49 @@
       "photo": "Añade al menos una foto antes de publicar.",
       "variant": "Añade al menos una variante antes de publicar.",
       "generic": "Ha ocurrido un error. Inténtalo de nuevo."
-    }
+    },
+    "waitingOne": "cliente espera",
+    "waitingMany": "clientes esperan"
+  },
+  "pontons": {
+    "kicker": "Los Pantalanes",
+    "title": "El material de las tiendas de pesca",
+    "intro": "Cada artículo lo vende y lo envía una verdadera tienda de pesca.",
+    "searchPlaceholder": "Jibionera, trenzado, carrete…",
+    "search": "Buscar",
+    "all": "Todo",
+    "shopsTitle": "Las tiendas del puerto",
+    "resultsOne": "artículo",
+    "resultsMany": "artículos",
+    "none": "Ningún artículo coincide. Prueba otra palabra u otra categoría.",
+    "from": "desde",
+    "soldOut": "Agotado",
+    "soldBy": "Vendido por",
+    "prev": "← Anterior",
+    "next": "Siguiente →",
+    "shipsTo": "Envía a",
+    "allPontoons": "← Todos los pantalanes",
+    "shopListings": "Los artículos de este pantalán",
+    "brand": "Marca",
+    "choose": "Elige tu modelo",
+    "inStock": "En stock",
+    "onlyLeft": "Solo quedan",
+    "notify": "🔔 Avisarme cuando vuelva",
+    "notifyLogin": "Inicia sesión para que te avisemos cuando vuelva",
+    "notified": "✅ Alerta guardada: te avisaremos en cuanto vuelva.",
+    "cancelNotify": "Cancelar mi alerta",
+    "cartSoon": "🛒 El carrito llega pronto a Kaiyo",
+    "description": "Descripción",
+    "saleTerms": "Condiciones de venta",
+    "shippedBy": "Enviado por",
+    "alertDone": "Alerta guardada.",
+    "alertRemoved": "Alerta cancelada."
+  },
+  "alerts": {
+    "title": "🔔 Mis alertas",
+    "waiting": "Esperando que vuelva",
+    "back": "¡De nuevo en stock!",
+    "see": "Ver el artículo",
+    "remove": "Quitar"
   }
 }
